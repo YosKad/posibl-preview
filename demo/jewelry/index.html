@@ -121,8 +121,10 @@ function piece(id) { // null until the model is built and compiled
 const views = new Set;
 const still2 = v => { v.live = false; v.cv.width = v.cv.width; Object.assign(v.cv.style, {background: `url(img/${v.id}.webp) ${v.pos || '50% 50%'}/${v.size || 'contain'} no-repeat`}); };
 function view(cv, id, o = {}) { const v = Object.assign({cv, id, x: cv.getContext('2d'), rot: 0, tilt: 0, zoom: 1, m: 'yellow', g: P[id].g, dirty: true}, o); views.add(v); still2(v); return v; }
+// inside the site the page is scaled down, so draw only the pixels that are really shown
+const DPR = () => { let k = 1; try { if (frameElement) k = frameElement.getBoundingClientRect().width / innerWidth || 1; } catch {} return Math.min(2, Math.max(.8, devicePixelRatio * k)); };
 function draw(v) {
-  const r = v.cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr); if (!w || !h) return; const pc = piece(v.id); if (!pc) return;
+  const r = v.cv.getBoundingClientRect(), dpr = DPR(), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr); if (!w || !h) return; const pc = piece(v.id); if (!pc) return;
   if (v.cv.width !== w || v.cv.height !== h) { v.cv.width = w; v.cv.height = h; }
   if (w > RW || h > RH) { RW = Math.max(w, RW); RH = Math.max(h, RH); R.setSize(RW, RH, false); }
   const {s, o, u} = pc; u.metal(v.m); if (v.g) u.gem(v.g); if (u.engrave && u.last !== (v.e || 'ש')) { u.last = v.e || 'ש'; u.engrave(u.last); }
