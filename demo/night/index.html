@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>העוזרת שעונה כשאתם ישנים | הדגמה של POSIBL</title>
+<meta name="description" content="עוזרת דיגיטלית לבעלי מקצוע: עונה בלילה, מרגיעה, קובעת תור ומסדרת את הבוקר.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="העוזרת שעונה כשאתם ישנים"><meta property="og:description" content="עוזרת דיגיטלית לבעלי מקצוע: עונה בלילה, מרגיעה, קובעת תור ומסדרת את הבוקר.">
+<meta property="og:url" content="https://posibl.co.il/demo/night/"><meta property="og:image" content="https://posibl.co.il/img/demo/night.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--a:#FFC46B;--ao:#1d1405;--bg:#0b1322;--page:#C9CFE4;--ink:#fff;--rad:18px}
+.pic{position:absolute;inset:0 0 auto;height:62%;z-index:0}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}.pic .m{opacity:0;transition:opacity 1.8s}.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,24,.55),transparent 32%,transparent 58%,#0b1322 98%);transition:opacity 1.5s}
+.side{color:#14161F}.am .m{opacity:1}.pic::before{content:"";position:absolute;inset:0 0 auto;height:50%;z-index:1;background:linear-gradient(rgba(60,30,5,.62),transparent);opacity:0;transition:opacity 1.5s}.am .pic::before{opacity:1}
+.ck1{position:relative;z-index:3;padding:4px 22px 0}.ck1 b{display:block;font:300 74px/1 Heebo;letter-spacing:-.04em;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}.ck1 span{font-size:16px;opacity:.9}
+.am .ck1{text-shadow:0 1px 14px rgba(60,30,0,.55)}
+.sp{flex:1}
+.low{position:relative;z-index:4;padding:0 16px 18px}
+.chat{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;height:348px;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%);overflow:hidden;padding-bottom:12px}
+.b{max-width:82%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.36;animation:up .45s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.b.c{align-self:flex-start;background:#2A3753;border-start-start-radius:5px}.b.h{align-self:flex-end;background:var(--a);color:var(--ao);font-weight:500;border-end-end-radius:5px}
+.b small{display:block;font-size:12.5px;opacity:.75;margin-bottom:1px}
+.wv{display:flex;align-items:center;justify-content:center;gap:3px;height:30px;margin-bottom:12px}.wv i{width:3px;height:100%;border-radius:3px;background:var(--a);transform:scaleY(.12);transition:transform .12s}
+.jobs{display:none;gap:9px;margin-bottom:14px}.am .jobs{display:grid}.am .chat,.am .wv{display:none}
+.jobs h2{font-size:27px;margin-bottom:4px}
+.j{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:10px;min-height:62px;padding:8px 14px;border-radius:16px;background:#1B2640;text-align:start;animation:up .5s backwards}.j:nth-child(3){animation-delay:.15s}.j:nth-child(4){animation-delay:.3s}
+.j b{font-size:19px;font-variant-numeric:tabular-nums}.j span{font-size:15.5px;line-height:1.25}.j small{display:block;opacity:.72;font-size:13.5px}.j em{font-style:normal;font-weight:700}
+.j.off{opacity:.4;text-decoration:line-through}
+</style></head><body><div class="shell"><main class="app">
+<div class="pic"><img src="../img/night.webp" alt="בעל מקצוע ישן, הטלפון על השידה"><img class="m" src="../img/morning.webp" alt=""></div>
+<div class="top"><span class="brand">עופר אינסטלציה</span><small>העוזרת פעילה</small></div>
+<div class="ck1"><b>02:14</b><span></span></div><div class="sp"></div>
+<div class="low"><div class="chat" aria-live="polite"></div><div class="wv" aria-hidden="true"></div>
+<div class="jobs"><h2>בזמן שישנת</h2></div><button class="go"></button></div>
+</main></div><script src="../base.js"></script><script>
+const T=[['c','יש לי נזילה מתחת לכיור, המים לא נעצרים!'],['h','אני איתך. ליד מד המים יש ברז ראשי, סובבי אותו עד הסוף.'],['c','סגרתי. נעצר, תודה!'],['h','מעולה. עופר יכול להגיע ב-7:30, ביקור ותיקון ב-₪480. לקבוע לך?'],['c','כן, בבקשה'],['h','נקבע. שלחתי לך הודעה עם כל הפרטים. לילה טוב.']];
+const J=[['07:30','נזילה מתחת לכיור','מיכל, הדקל 8',480],['10:00','דוד שמש לא מחמם','משפחת לוי, הגפן 21',650],['13:30','החלפת ברז במטבח','רועי, הזית 3',320]];
+const app=$('.app'),go=$('.go'),wv=$('.wv');wv.innerHTML='<i></i>'.repeat(34);let id=0,st=0,off=new Set,w8=ms=>new Promise(r=>setTimeout(r,ms));
+let amp=0;setInterval(()=>{if(app.classList.contains('am'))return;$$('i',wv).forEach((x,i)=>x.style.transform=`scaleY(${.1+amp*Math.random()*(1-Math.abs(i-17)/20)})`)},110);
+const bub=(k,t)=>{$('.chat').insertAdjacentHTML('beforeend',`<div class="b ${k}"><small>${k==='c'?'לקוחה':'העוזרת של עופר'}</small>${t}</div>`)};
+async function talk(){const me=++id;st=1;go.disabled=true;go.textContent='העוזרת מדברת עם הלקוחה';$('.ck1 span').textContent='עופר ישן. השיחה נענתה.';for(const [k,t] of T){amp=.9;bub(k,t);await w8(700+t.length*26);if(me!==id)return;amp=.1;await w8(260);if(me!==id)return}amp=0;await w8(500);if(me===id)am()}
+function sum(){const s=J.reduce((a,j,i)=>a+(off.has(i)?0:j[3]),0),n=3-off.size;go.disabled=!n;go.innerHTML=`<span>לצאת ליום עבודה</span><span class="price" style="font-size:20px"></span>`;Demo.count($('.price'),s)}
+function am(){st=2;app.classList.add('am');$('.ck1 b').textContent='06:45';$('.ck1 span').textContent='בוקר טוב, עופר';$$('.j').forEach(x=>x.remove());$('.jobs').insertAdjacentHTML('beforeend',J.map(j=>`<button class="j"><b>${j[0]}</b><span>${j[1]}<small>${j[2]}</small></span><em>${nis(j[3])}</em></button>`).join(''));$$('.j').forEach((b,i)=>b.onclick=()=>{off.has(i)?off.delete(i):off.add(i);b.classList.toggle('off',off.has(i));sum()});sum()}
+go.onclick=()=>st===0?talk():st===2&&Demo.done('היום כבר מלא',`${3-off.size} עבודות נקבעו בלילה\nכל הלקוחות קיבלו אישור\nוישנת שבע שעות`);
+const reset=()=>{id++;st=0;amp=.05;off.clear();app.classList.remove('am');$('.chat').innerHTML='';$('.ck1 b').textContent='02:14';$('.ck1 span').textContent='שיחה נכנסת ממספר לא מוכר';go.disabled=false;go.textContent='לתת לעוזרת לענות'};reset();
+const until=f=>async ok=>{$('.finger').classList.remove('on');for(let i=0;i<200&&ok()&&!f();i++)await w8(150)};
+Demo.init({name:'עוזרת שעונה בלילה',title:'הטלפון מצלצל בשתיים בלילה. מישהי עונה.',text:'העוזרת עונה ללקוחות כשאתם ישנים או על סולם, מבינה מה קרה, קובעת תור ומסדרת לכם את היום. השיחה כאן היא דוגמה.',reset,steps:['.go',until(()=>st===2),2600,'.go']});
+</script></body>
+</html>

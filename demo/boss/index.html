@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>כל העסק על מפה אחת | הדגמה של POSIBL</title>
+<meta name="description" content="מערכת לחברת שירות: רואים את כל הצוות בזמן אמת ושולחים את הקרוב ביותר בלחיצה.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="כל העסק על מפה אחת"><meta property="og:description" content="מערכת לחברת שירות: רואים את כל הצוות בזמן אמת ושולחים את הקרוב ביותר בלחיצה.">
+<meta property="og:url" content="https://posibl.co.il/demo/boss/"><meta property="og:image" content="https://posibl.co.il/img/demo/boss.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--a:#E5482D;--bg:#CFDDE0;--page:#CFDDE0;--ink:#14232B;--rad:15px}
+#v{position:absolute;inset:0}
+.top{pointer-events:none}
+.tg{position:absolute;left:0;top:0;z-index:4;display:flex;align-items:center;gap:7px;min-height:32px;padding:3px 11px 3px 9px;border-radius:99px;background:#fff;font-weight:700;font-size:14.5px;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(20,35,43,.6);will-change:transform;transition:background .3s,color .3s}
+.tg::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c)}.tg.best{background:var(--ink);color:#fff}.tg em{font-style:normal;font-weight:500;opacity:.75}
+.tg.call{background:var(--a);color:#fff;pointer-events:none}.tg.call::before{background:#fff}.tg[hidden]{display:none}
+.bx{position:absolute;z-index:6;inset:auto 0 0;background:#fff;border-radius:26px 26px 0 0;padding:18px 20px 18px}
+.kp{display:flex;gap:26px;margin-bottom:12px}.kp div{font-size:14.5px}.kp b{display:block;font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.nw{min-height:86px;padding-top:12px;border-top:1px solid rgba(20,35,43,.15);margin-bottom:12px}.nw h2{font-size:21px;letter-spacing:-.02em;margin-bottom:4px}.nw p{font-size:15.5px;line-height:1.4}
+.ms{position:absolute;z-index:7;inset-inline-end:28px;top:84px;width:240px;background:#fff;border-radius:18px;padding:12px 15px;font-size:15px;line-height:1.35;box-shadow:0 20px 40px -18px rgba(20,35,43,.6);transform:translateY(-20px);opacity:0;transition:.5s cubic-bezier(.2,.9,.3,1);pointer-events:none}.ms.on{opacity:1;transform:none}.ms small{display:block;opacity:.7;font-size:13px}
+.wide .bx{inset:auto 34px 34px auto;inset-inline:34px auto;width:min(352px,42%);border-radius:24px;padding:22px;box-shadow:0 30px 60px -30px rgba(20,35,43,.6)}
+@media(max-height:560px){.wide .bx{bottom:18px;padding:16px 18px;inset-inline-start:20px;width:300px}.nw{min-height:78px}.kp b{font-size:23px}.ms{top:62px}}
+</style></head><body><div class="shell"><main class="app">
+<div id="v"></div><div class="top"><span class="brand">קריר, שירות מזגנים</span><small></small></div><div id="tags"></div>
+<div class="ms" role="status"><small>הודעה ללקוח</small><span></span></div>
+<div class="bx"><div class="kp"><div>הכנסות היום<b class="rv">₪0</b></div><div>קריאות שנסגרו<b class="cl">0</b></div></div><div class="nw" aria-live="polite"><h2></h2><p></p></div><button class="go"></button></div>
+</main></div><script src="../base.js"></script><script type="module">
+import * as THREE from 'three';import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';import {world,orbit,rnd,wait} from '../three-kit.js';
+const w=world($('#v'),{bg:'#CFDDE0',fov:26}),{scene,cam}=w,R=rnd(11),S=8,RW=1.9,NX=9,NZ=8,ox=-(NX-1)*S/2,oz=-(NZ-1)*S/2,P=(i,j)=>new THREE.Vector3(ox+i*S,0,oz+j*S);
+scene.fog=new THREE.Fog('#CFDDE0',95,190);scene.environmentIntensity=.42;
+const sun=new THREE.DirectionalLight('#FFE9CC',3.1);sun.position.set(-34,46,22);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-48,right:48,top:44,bottom:-44,far:140});sun.shadow.normalBias=.06;scene.add(sun,new THREE.HemisphereLight('#DDF0FF','#B7A88F',.9));
+const M=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r}),add=(g,m,x,y,z,sh=1)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=!!sh;o.receiveShadow=true;scene.add(o);return o};
+add(new THREE.PlaneGeometry(400,400).rotateX(-Math.PI/2),M('#CBD6D4'),0,-.06,0,0);
+const G=NX*S+4,H=NZ*S+4;add(new RoundedBoxGeometry(G,1,H,3,.4),M('#B9C4C6'),0,-.52,0,0);
+const sea=add(new THREE.PlaneGeometry(120,400,60,120).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#4FA5B8',roughness:.18,metalness:.1}),ox-2-64,.05,0,0);add(new THREE.PlaneGeometry(5,400).rotateX(-Math.PI/2),M('#EAD9B0',1),ox-3.6,.03,0,0);
+// blocks, buildings, trees
+const box=new RoundedBoxGeometry(1,1,1,2,.035),roof=new THREE.BoxGeometry(1,1,1),cols=['#F8F2E6','#F1E2CB','#FBF9F4','#E9C9A8','#EFC3A6','#CFE0E0','#F6E3B8'],B=[],T=[],F=[],RF=[];
+for(let i=0;i<NX-1;i++)for(let j=0;j<NZ-1;j++){const c=P(i,j).add(new THREE.Vector3(S/2,0,S/2)),bw=S-RW,park=(i===3&&j===3)||(i===6&&j===1)||(i===1&&j===5);add(new RoundedBoxGeometry(bw,.3,bw,2,.12),M(park?'#8DBB6E':'#DAD8CC'),c.x,.05,c.z,0);
+if(park){for(let k=0;k<13;k++)T.push([c.x+(R()-.5)*(bw-1),.2,c.z+(R()-.5)*(bw-1),.75+R()*.6]);continue}
+const n=R()<.35?1:2,m=R()<.4?1:2,cell=bw-.7;for(let a=0;a<n;a++)for(let b=0;b<m;b++){const sx=cell/n-.35,sz=cell/m-.35,d=Math.hypot(i-4.4,j-3.4),h=1.1+R()*1.5+Math.max(0,4-d)*R()*.75;const x=c.x-cell/2+cell/n*(a+.5),z=c.z-cell/2+cell/m*(b+.5);B.push([x,.2+h/2,z,sx,h,sz,cols[R()*cols.length|0]]);for(let y=.75;y<h-.3;y+=.62)F.push([x,.2+y,z,sx+.02,.2,sz+.02]);RF.push([x+(R()-.5)*sx*.4,.2+h+.16,z,sx*.3,.34,sz*.3]);}
+for(let k=0;k<4;k++)if(R()<.75)T.push([c.x+(k<2?-1:1)*(bw/2-.28),.2,c.z+(k%2?-1:1)*(bw/2-.28-R()*2),.42+R()*.2])}
+const D=new THREE.Object3D,inst=(g,m,L,f,sh=1)=>{const o=new THREE.InstancedMesh(g,m,L.length);L.forEach((l,i)=>{D.rotation.set(0,0,0);f(l,i,o);D.updateMatrix();o.setMatrixAt(i,D.matrix)});o.castShadow=!!sh;o.receiveShadow=true;scene.add(o);return o},C=new THREE.Color;
+inst(box,M('#fff',.8),B,(l,i,o)=>{D.position.set(l[0],l[1],l[2]);D.scale.set(l[3],l[4],l[5]);o.setColorAt(i,C.set(l[6]))});
+inst(roof,new THREE.MeshStandardMaterial({color:'#6E8A97',roughness:.25,metalness:.3}),F,l=>{D.position.set(l[0],l[1],l[2]);D.scale.set(l[3],l[4],l[5])},0);inst(roof,M('#C9C6BC'),RF,l=>{D.position.set(l[0],l[1],l[2]);D.scale.set(l[3],l[4],l[5])});
+inst(new THREE.IcosahedronGeometry(.62,2),M('#5E9A55',.95),T,(l,i,o)=>{D.position.set(l[0],l[1]+l[3]*1.15,l[2]);D.scale.set(l[3],l[3]*1.2,l[3]);o.setColorAt(i,C.setHSL(.27+R()*.05,.32,.36+R()*.12))});inst(new THREE.CylinderGeometry(.07,.09,1,6),M('#7A5B40'),T,l=>{D.position.set(l[0],l[1]+l[3]*.4,l[2]);D.scale.set(l[3],l[3],l[3])});
+const dash=[];for(let i=0;i<NX;i++)for(let j=0;j<NZ-1;j++)for(let k=1;k<6;k++)dash.push([ox+i*S,oz+j*S+k*S/6,.07,.5]);for(let j=0;j<NZ;j++)for(let i=0;i<NX-1;i++)for(let k=1;k<6;k++)dash.push([ox+i*S+k*S/6,oz+j*S,.5,.07]);inst(roof,M('#F4F6F4'),dash,l=>{D.position.set(l[0],.0,l[1]);D.scale.set(l[2],.02,l[3])},0);
+// team
+const N=[['דנה','#E5482D',5,2],['עומר','#2F62D8',1,6],['ליאור','#7A3FC0',7,1],['סאמי','#0F8A6B',2,1]],V=N.map(([n,c,i,j])=>{const g=new THREE.Group,b=(x,y,z,sx,sy,sz,m)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(sx,sy,sz,3,.12),m);o.position.set(x,y,z);o.castShadow=true;g.add(o)},m=M(c,.35);b(0,.72,-.25,.95,.95,1.7,m);b(0,.55,.85,.93,.62,.75,m);b(0,.95,.62,.84,.42,.5,M('#22343d',.15));for(const x of[-.44,.44])for(const z of[-.75,.8]){const o=new THREE.Mesh(new THREE.CylinderGeometry(.21,.21,.16,14).rotateZ(Math.PI/2),M('#20262a'));o.position.set(x,.21,z);g.add(o)}g.scale.setScalar(1.5);g.position.copy(P(i,j));scene.add(g);
+const t=document.createElement('button');t.className='tg';t.style.setProperty('--c',c);t.innerHTML=`${n}<em></em>`;$('#tags').append(t);return{n,c,g,t,at:[i,j],home:[i,j],path:[],busy:false}});
+const call=document.createElement('div');call.className='tg call';call.hidden=true;$('#tags').append(call);
+const pin=new THREE.Group;const pm=new THREE.MeshStandardMaterial({color:'#E5482D',roughness:.3,emissive:'#E5482D',emissiveIntensity:.35});{const s=new THREE.Mesh(new THREE.SphereGeometry(.8,28,20),pm);s.position.y=3.3;const k=new THREE.Mesh(new THREE.ConeGeometry(.62,2.2,28).rotateX(Math.PI),pm);k.position.y=1.9;s.castShadow=k.castShadow=true;pin.add(s,k)}const rings=[0,1,2].map(()=>{const o=new THREE.Mesh(new THREE.RingGeometry(.9,1.05,48).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#E5482D',transparent:true,depthWrite:false}));o.position.y=.25;pin.add(o);return o});pin.visible=false;scene.add(pin);
+// shortest way on the street grid, with a few closed streets so routes are not trivial
+const shut=new Set(['4,2-4,3','5,4-5,5','3,5-4,5','6,3-6,4','2,3-3,3']),key=(a,b)=>[a,b].sort().join('-');
+function way(a,b){const q=[a],from={[a]:null};while(q.length){const c=q.shift();if(c+''===b+'')break;for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=[c[0]+x,c[1]+y];if(n[0]<0||n[1]<0||n[0]>=NX||n[1]>=NZ||n in from||shut.has(key(c+'',n+'')))continue;from[n]=c;q.push(n)}}const p=[];for(let c=b;c;c=from[c])p.unshift(c);return p}
+let line=null;function draw(p,c){if(line){scene.remove(line);line.geometry.dispose()}if(!p){line=null;return}const cv=new THREE.CurvePath;for(let i=0;i<p.length-1;i++)cv.add(new THREE.LineCurve3(P(...p[i]).setY(.24),P(...p[i+1]).setY(.24)));if(p.length<2)return;line=new THREE.Mesh(new THREE.TubeGeometry(cv,p.length*24,.26,8),new THREE.MeshBasicMaterial({color:c,depthTest:false,transparent:true,opacity:.92}));line.renderOrder=2;line.t=0;scene.add(line)}
+const JOB=[[4,4,'המזגן לא מקרר, יש תינוק בבית','משפחת אדרי, רחוב הדקל 14',620],[3,6,'מים מטפטפים מהמזגן בסלון','נועה שגב, רחוב הגפן 9',480],[2,4,'תקלה במזגן של הקליניקה','ד״ר חן, שדרות הים 22',890],[6,3,'מזגן חדש, צריך התקנה','יובל רוזן, רחוב התאנה 5',1350]];let n=0,job=null,pickd=null,st=0,rev=3240,cl=5,id=0;
+const mins=v=>Math.max(2,Math.round((way(v.at,job).length-1)*1.6));
+function choose(v){if(st!==1||v.busy)return;pickd=v;V.forEach(x=>x.t.classList.toggle('best',x===v));draw(way(v.at,job),v.c);$('.go').disabled=false;$('.go').textContent=`לשלוח את ${v.n}, ${mins(v)} דקות`}
+V.forEach(v=>v.t.onclick=()=>choose(v));
+async function ring(){const me=++id;st=0;$('.nw h2').textContent='הכול מטופל';$('.nw p').textContent='ארבעה טכנאים בשטח. מחכים לקריאה הבאה.';$('.go').disabled=true;$('.go').textContent='אין קריאות פתוחות';await wait(1300);if(me!==id)return;const j=JOB[n++%JOB.length];job=[j[0],j[1]];job.d=j;pin.position.copy(P(...job));pin.visible=true;pin.t=0;call.hidden=false;call.textContent='קריאה חדשה';$('.nw h2').textContent=j[2];$('.nw p').textContent=j[3];st=1;V.forEach(v=>$('em',v.t).textContent=mins(v)+' דק׳');choose([...V].sort((a,b)=>mins(a)-mins(b))[0])}
+$('.go').onclick=async()=>{if(st!==1)return;st=2;const me=id,v=pickd,m=mins(v),p=way(v.at,job);v.path=p.slice(1);v.at=job.slice(0,2);$('.go').disabled=true;$('.go').textContent=`${v.n} בדרך`;V.forEach(x=>$('em',x.t).textContent='');call.hidden=true;$('.ms span').textContent=`${v.n} בדרך אליכם, תוך ${m} דקות. אפשר לעקוב על המפה.`;$('.ms').classList.add('on');while(v.path.length&&me===id)await wait(120);if(me!==id)return;await wait(700);if(me!==id)return;rev+=job.d[4];cl++;Demo.count($('.rv'),rev);$('.cl').textContent=cl;pin.visible=false;draw(null);v.t.classList.remove('best');$('.nw h2').textContent='נסגר, ושולם';$('.nw p').textContent=`${v.n} סיים/ה. החשבונית כבר אצל הלקוח.`.replace('סיים/ה',v.n==='דנה'?'סיימה':'סיים');$('.ms').classList.remove('on');st=3;await wait(2200);if(me===id)ring()};
+const o={yaw:.72,pitch:.92,min:.45,max:1.25,held:-1e9};orbit(w.r.domElement,o);const q=new THREE.Vector3,place=(el,p,y)=>{q.copy(p);q.y+=y;q.project(cam);const x=(q.x+1)/2*w.W,yy=(1-q.y)/2*w.H,W=el.offsetWidth;el.style.transform=`translate(${Math.round(Math.max(6,Math.min(w.W-W-6,x-W/2)))}px,${Math.round(yy-34)}px)`};
+w.tick.push((d,t)=>{const wide=document.body.classList.contains('wide');if(performance.now()-o.held>4000)o.yaw+=Math.cos(t*.12)*.012*d*2;const dist=wide?98:122;cam.position.set(Math.sin(o.yaw)*Math.cos(o.pitch)*dist,Math.sin(o.pitch)*dist,Math.cos(o.yaw)*Math.cos(o.pitch)*dist);cam.lookAt(0,0,0);
+V.forEach(v=>{if(v.path.length){const to=P(...v.path[0]),df=to.clone().sub(v.g.position),L=df.length(),s=15*d;const a=Math.atan2(df.x,df.z);let da=a-v.g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));v.g.rotation.y+=da*Math.min(1,d*14);if(L<=s){v.g.position.copy(to);v.path.shift()}else v.g.position.addScaledVector(df,s/L)}place(v.t,v.g.position,1.9)});
+if(line&&line.t<1){line.t=Math.min(1,line.t+d*1.6);line.geometry.setDrawRange(0,Math.floor(line.geometry.index.count/6*line.t)*6)}
+if(pin.visible){pin.t+=d;const k=Math.min(1,pin.t*2.4),e=1+2.7*(k-1)**3+1.7*(k-1)**2;pin.scale.setScalar(Math.max(.01,e));rings.forEach((r,i)=>{const u=(t*.6+i/3)%1;r.scale.setScalar(1+u*3.4);r.material.opacity=1-u});place(call,pin.position,4.4)}});
+w.onsize=()=>{const W=document.body.classList.contains('wide');w.shift=W?.085:0;w.lift=W?0:.17;cam.setViewOffset(w.W,w.H,w.shift*w.W,w.lift*w.H,w.W,w.H)};
+const reset=()=>{n=0;rev=3240;cl=5;V.forEach(v=>{v.at=v.home.slice();v.path=[];v.g.position.copy(P(...v.home));v.t.classList.remove('best');$('em',v.t).textContent=''});pin.visible=false;call.hidden=true;draw(null);$('.ms').classList.remove('on');Demo.count($('.rv'),rev);$('.cl').textContent=cl;$('.top small').textContent='ארבעה טכנאים בשטח';ring()};
+const until=f=>async ok=>{$('.finger').classList.remove('on');for(let i=0;i<300&&ok()&&!f();i++)await wait(100)};
+reset();w.size();w.start();await wait(400);
+Demo.init({site:1,name:'ניהול צוות על מפה',title:'כל העסק על מפה אחת.',text:'קריאה נכנסת, המערכת מוצאת את הטכנאי הקרוב, הלקוח מקבל הודעה והחשבונית יוצאת לבד. מתאים לטכנאים, להובלות, לניקיון ולמשלוחים. הנתונים כאן הם דוגמה.',reset,steps:[until(()=>st===1),900,'.go',until(()=>st===3),1200,until(()=>st===1),700,'.go',until(()=>st===3),1000]});dispatchEvent(new Event('resize'));w.size();
+</script></body>
+</html>

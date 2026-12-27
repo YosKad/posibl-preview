@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מדברים, וההצעה כבר חתומה | הדגמה של POSIBL</title>
+<meta name="description" content="אפליקציה לקבלנים ולשיפוצניקים: מתארים בקול את העבודה, ומקבלים הצעת מחיר עם הדמיה וחתימה במקום.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="מדברים, וההצעה כבר חתומה"><meta property="og:description" content="אפליקציה לקבלנים ולשיפוצניקים: מתארים בקול את העבודה, ומקבלים הצעת מחיר עם הדמיה וחתימה במקום.">
+<meta property="og:url" content="https://posibl.co.il/demo/quote/"><meta property="og:image" content="https://posibl.co.il/img/demo/quote.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--a:#1F5C46;--bg:#F5F1E8;--page:#DDD5C3;--ink:#1d241f;--rad:16px;--sb:#fff}
+.pic{position:absolute;inset:0 0 auto;height:47%}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.pic .n{clip-path:inset(0 0 0 calc(100% - var(--p,0)*100%));transition:clip-path .9s cubic-bezier(.5,0,.2,1)}
+.pic hr{position:absolute;top:0;bottom:0;left:calc(100% - var(--p,0)*100%);width:3px;margin:0 -1px;border:0;background:#fff;transition:left .9s cubic-bezier(.5,0,.2,1),opacity .4s;box-shadow:0 0 18px rgba(0,0,0,.4)}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,14,10,.55),transparent 34%)}
+.top{color:#fff}
+.sheet{position:absolute;inset:44% 0 0;background:var(--bg);border-radius:28px 28px 0 0;padding:20px 20px 18px;display:flex;flex-direction:column;z-index:4}
+.say{font-size:21px;line-height:1.35;font-weight:500;min-height:58px}.say i{font-style:normal;opacity:.3}
+.ls{flex:1;min-height:0;display:grid;align-content:start}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:43px;border-bottom:1px solid rgba(30,40,30,.14);font-size:16.5px;text-align:start;animation:in .5s cubic-bezier(.2,.9,.3,1)}@keyframes in{from{opacity:0;transform:translateX(40px)}}
+.ln b{font-variant-numeric:tabular-nums}.ln.off{opacity:.35;text-decoration:line-through}
+.tot{padding:9px 0 10px}.tot span{font-weight:700}
+.mic{align-self:center;width:112px;height:112px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;margin:auto;position:relative}.mic svg{width:42px}
+.mic::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--a);opacity:.25;transform:scale(calc(1 + var(--v,0)*.7));transition:transform .12s}
+.rec .mic{width:56px;height:56px;margin:0}.rec .mic svg{width:24px}
+.sg{display:none;position:relative;height:84px;border-radius:14px;background:#fff;margin-bottom:10px}.sg canvas{width:100%;height:100%;touch-action:none;display:block}.sg span{position:absolute;inset:auto 14px 8px;font-size:13.5px;opacity:.6;pointer-events:none;border-top:1px solid #bbb;padding-top:3px}
+.rec .sheet{inset:auto 0 0;min-height:56%}.rec .ls{flex:none}.rec .tot{margin-top:auto}.end .sg{display:block}@media(max-height:720px){.ln{min-height:37px;font-size:15.5px}.say{min-height:40px;font-size:19px}}.end .mic,.end .say{display:none}.go{display:none}.end .go{display:flex}.end .sheet{padding-top:10px}
+</style></head><body><div class="shell"><main class="app">
+<div class="pic"><img src="../img/bath.webp" alt="חדר רחצה ישן"><img class="n" src="../img/bath-b.webp" alt="אותו חדר אחרי שיפוץ"><hr></div>
+<div class="top"><span class="brand">רז שיפוצים</span><small>אצל משפחת כהן</small></div>
+<div class="sheet"><p class="say"></p><div class="ls"></div><div class="row tot"><span>סך הכול</span><b class="price">₪0</b></div>
+<button class="mic" aria-label="לתאר את העבודה בקול"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+<div class="sg"><canvas></canvas><span>חתימת הלקוח, עם האצבע</span></div><button class="go">לאשר ולשלוח</button></div>
+</main></div><script src="../base.js"></script><script>
+const L=[['לפרק את האמבטיה והאריחים,','פירוק ופינוי',3200],['לרצף מחדש באבן חמה,','ריצוף וחיפוי אבן',9800],['מקלחון זכוכית עם ברזים מפליז,','מקלחון וברזים',5400],['ארון אלון צף ומראה,','ארון ומראה',4100],['ותאורה נסתרת מסביב.','תאורה נסתרת',2300]];
+const app=$('.app'),cv=$('canvas'),cx=cv.getContext('2d'),w8=ms=>new Promise(r=>setTimeout(r,ms));let id=0,st=0,off=new Set,ink=0,amp=0;
+setInterval(()=>$('.mic').style.setProperty('--v',amp*Math.random()),120);
+const sum=()=>{Demo.count($('.tot .price'),L.reduce((a,l,i)=>a+(i<$$('.ln').length&&!off.has(i)?l[2]:0),0))};
+const words=n=>$('.say').textContent='״'+L[n-1][0].replace(/[,.]$/,'')+'״';
+async function talk(){if(st)return;st=1;const me=++id;app.classList.add('rec');amp=1;$('.say').innerHTML='<i>מקשיב...</i>';await w8(700);
+for(let i=0;i<L.length;i++){if(me!==id)return;words(i+1);await w8(650);if(me!==id)return;$('.ls').insertAdjacentHTML('beforeend',`<button class="ln"><span>${L[i][1]}</span><b>${nis(L[i][2])}</b></button>`);const b=$$('.ln')[i];b.onclick=()=>{if(st<2)return;off.has(i)?off.delete(i):off.add(i);b.classList.toggle('off',off.has(i));sum()};$('.pic').style.setProperty('--p',(i+1)/L.length);sum();await w8(850)}
+if(me!==id)return;amp=0;await w8(500);if(me!==id)return;st=2;app.classList.add('end');$('.pic hr').style.opacity=0;size()}
+$('.mic').onclick=talk;
+function size(){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=cv.offsetWidth*2;cv.height=cv.offsetHeight*2;cx.lineWidth=5;cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#17324d';ink=0;$('.go').disabled=true}
+let dn=0;const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]};
+const line=(a,b)=>{cx.beginPath();cx.moveTo(...a);cx.lineTo(...b);cx.stroke();if(++ink>12)$('.go').disabled=false};
+cv.onpointerdown=e=>{dn=pt(e);cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(dn){const p=pt(e);line(dn,p);dn=p}};cv.onpointerup=()=>dn=0;
+$('.go').onclick=()=>Demo.done('ההצעה חתומה',`${$('.tot .price').textContent.trim()} · משפחת כהן\nעותק נשלח לשני הצדדים\nעוד לפני שיצאת מהבית שלהם`);
+const reset=()=>{id++;st=0;amp=.15;off.clear();app.classList.remove('rec','end');$('.ls').innerHTML='';$('.pic').style.setProperty('--p',0);$('.pic hr').style.opacity=1;$('.say').textContent='לחצו, ותארו בקול מה צריך לעשות כאן.';sum()};reset();
+const until=f=>async ok=>{$('.finger').classList.remove('on');for(let i=0;i<200&&ok()&&!f();i++)await w8(150)};
+const sign=async ok=>{const r=cv.getBoundingClientRect();let q=null;for(let t=0;t<=1&&ok();t+=.012){const x=.78-t*.55,y=.42+Math.sin(t*26)*.2*(1-t*.55)+Math.sin(t*7)*.09,p=[x*cv.width,y*cv.height];Demo.moveTo(r.left+x*r.width,r.top+y*r.height);if(!q)await w8(800);else line(q,p);q=p;await w8(15)}await w8(300)};
+Demo.init({name:'הצעת מחיר בקול',title:'מתארים בקול. ההצעה חתומה במקום.',text:'הקבלן מדבר, המחירון שלו מתמלא לבד, הלקוח רואה איך זה ייראה וחותם עם האצבע. ההקלטה כאן היא דוגמה.',reset,steps:['.mic',until(()=>st===2),900,sign,400,'.go']});
+</script></body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>לדעת שאבא בסדר | הדגמה של POSIBL</title>
+<meta name="description" content="אפליקציה למשפחה: רואים שההורה קם, אכל ולקח כדורים, ושולחים לו הודעה בקול.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="לדעת שאבא בסדר"><meta property="og:description" content="אפליקציה למשפחה: רואים שההורה קם, אכל ולקח כדורים, ושולחים לו הודעה בקול.">
+<meta property="og:url" content="https://posibl.co.il/demo/care/"><meta property="og:image" content="https://posibl.co.il/img/demo/care.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--a:#2C6E63;--bg:#FBF5EA;--page:#E6DAC4;--ink:#2a2219;--rad:20px;--sb:#fff}
+.pic{position:absolute;inset:0 0 auto;height:51%}.pic img{width:100%;height:100%;object-fit:cover;object-position:56% 26%}.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,25,10,.5),transparent 30%,transparent 60%,var(--bg) 99%)}
+.top{color:#fff}
+.ff{display:flex}.ff i{width:32px;height:32px;border-radius:50%;margin-inline-start:-8px;display:grid;place-items:center;font:700 14px Heebo;color:#fff;background:var(--c);border:2px solid #fff}
+.in{position:absolute;inset:43% 0 0;padding:0 20px 18px;display:flex;flex-direction:column;z-index:4}
+.in h1{font-size:43px;font-weight:800;letter-spacing:-.03em}.in>p{font-size:17px;margin:4px 0 12px}
+.tl{list-style:none;display:grid}.tl li{display:grid;grid-template-columns:54px 24px 1fr;align-items:center;gap:8px;min-height:41px;font-size:16.5px;position:relative}.tl time{font-weight:700;font-variant-numeric:tabular-nums}
+.tl s{width:22px;height:22px;border-radius:50%;background:var(--a);display:grid;place-items:center;transition:background .5s;z-index:1}.tl s svg{width:13px;stroke:#fff;stroke-width:3.5;fill:none}
+.tl li+li::before{content:"";position:absolute;top:-10px;height:20px;width:2px;background:rgba(44,110,99,.35);inset-inline-start:72px}
+.wait s{background:#E08A1E}.wait{font-weight:700}
+.vo{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding-bottom:12px}
+.v{display:flex;align-items:center;gap:10px;align-self:flex-start;border-radius:20px;padding:10px 14px;background:#E8DCC6;font-size:16px;font-weight:500;animation:up .5s cubic-bezier(.2,.9,.3,1)}.v.me{align-self:flex-end;background:var(--a);color:#fff}@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.v u{display:flex;gap:2px;height:20px;align-items:center;text-decoration:none;flex:none}.v u i{width:3px;border-radius:2px;background:currentColor;height:calc(var(--h)*1%);animation:pp .5s infinite alternate;animation-delay:calc(var(--h)*-9ms)}@keyframes pp{to{height:22%}}
+@media(max-height:700px){.in{inset:auto 0 0;padding:34px 20px 14px;background:linear-gradient(transparent,rgba(251,245,234,.92) 60px,var(--bg) 110px)}.in h1{font-size:36px}.tl li{min-height:34px;font-size:15.5px}.vo{min-height:112px}.pic{height:44%}}.go{background:#E08A1E;color:#241400}.ok .go{background:var(--a);color:#fff}
+</style></head><body><div class="shell"><main class="app">
+<div class="pic"><img src="../img/care.webp" alt="אבא במטבח עם כוס תה"></div>
+<div class="top"><span class="brand">אצל אבא</span><span class="ff" aria-label="רואים: מיכל, רון ונועה"><i style="--c:#B4552D">מ</i><i style="--c:#3E6FA8">ר</i><i style="--c:#7A4E9C">נ</i></span></div>
+<div class="in"><h1></h1><p></p><ul class="tl"></ul><div class="vo" aria-live="polite"></div><button class="go"></button></div>
+</main></div><script src="../base.js"></script><script>
+const app=$('.app'),w8=ms=>new Promise(r=>setTimeout(r,ms)),ck='<s><svg viewBox="0 0 16 16"><path d="m3 8.5 3.2 3.2L13 5"/></svg></s>',go=$('.go');let id=0,st=0;
+const wave=n=>'<u>'+Array.from({length:n},(_,i)=>`<i style="--h:${30+Math.abs(Math.sin(i*2.3))*70|0}"></i>`).join('')+'</u>';
+function list(ok){$('.tl').innerHTML=[['07:10','קם, והדליק אור במטבח'],['07:40','לקח את כדורי הבוקר'],['10:20','יצא לסיבוב וחזר']].map(x=>`<li><time>${x[0]}</time>${ck}${x[1]}</li>`).join('')+(ok?`<li><time>12:52</time>${ck}לקח את כדורי הצהריים</li>`:`<li class="wait"><time>12:30</time><s></s>כדורי הצהריים עוד מחכים</li>`)}
+async function send(){if(st===2)return Demo.done('אבא בסדר','גם מיכל, רון ונועה רואים את זה\nאף אחד לא צריך לדאוג היום');if(st)return;st=1;const me=++id;go.disabled=true;go.textContent='נשלח לאבא';$('.vo').innerHTML=`<div class="v me">${wave(12)}אבא, הכדורים ליד הקומקום</div>`;await w8(2300);if(me!==id)return;$('.vo').insertAdjacentHTML('beforeend',`<div class="v">${wave(12)}לקחתי, נשמה. בואו בשישי</div>`);await w8(1500);if(me!==id)return;st=2;list(true);app.classList.add('ok');$('h1',app).textContent='הכול בסדר.';$('.in>p').textContent='אבא לקח את הכדורים ושמח לשמוע ממך.';go.disabled=false;go.textContent='לעדכן את כל המשפחה'}
+go.onclick=send;
+const reset=()=>{id++;st=0;app.classList.remove('ok');list(false);$('.vo').innerHTML='';$('.in h1').textContent='כמעט הכול בסדר';$('.in>p').textContent='נשאר רק דבר אחד קטן.';go.disabled=false;go.textContent='לשלוח לאבא הודעה בקול'};reset();
+const until=f=>async ok=>{$('.finger').classList.remove('on');for(let i=0;i<200&&ok()&&!f();i++)await w8(150)};
+Demo.init({name:'לדעת שההורים בסדר',title:'לדעת שאבא בסדר. בלי להתקשר חמש פעמים.',text:'המשפחה רואה שההורה קם, יצא ולקח כדורים, ומקבלת התראה רק כשצריך. מתאים גם לסיעוד, לדיור מוגן ולחברות שירות. הנתונים וההודעות כאן הם דוגמה.',reset,steps:[900,'.go',until(()=>st===2),2000,'.go']});
+</script></body>
+</html>
