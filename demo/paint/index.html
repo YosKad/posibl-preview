@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>רואים את הצבע על הקיר לפני שצובעים | הדגמה של POSIBL</title>
+<meta name="description" content="אפליקציה לצבעי, לשיפוצניק ולחנות צבע: בוחרים גוון, רואים אותו על הקיר ומקבלים מחיר.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="רואים את הצבע על הקיר לפני שצובעים"><meta property="og:description" content="אפליקציה לצבעי, לשיפוצניק ולחנות צבע: בוחרים גוון, רואים אותו על הקיר ומקבלים מחיר.">
+<meta property="og:url" content="https://posibl.co.il/demo/paint/"><meta property="og:image" content="https://posibl.co.il/img/demo/paint.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--a:#1F1D1A;--bg:#F3EFE8;--page:#E6DDCF;--ink:#1F1D1A;--rad:14px}
+.room{position:relative;flex:1;min-height:0;overflow:hidden;margin-top:-62px}
+.embed .room{margin-top:-104px}
+.room>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 78%}
+.coat{-webkit-mask:url(../img/paint-mask.webp) 64% 78%/cover;mask:url(../img/paint-mask.webp) 64% 78%/cover;mix-blend-mode:multiply}
+.coat i{position:absolute;inset:0;clip-path:inset(0 0 0 100%)}
+.coat i.in{animation:roll 1s cubic-bezier(.5,0,.15,1) forwards}
+@keyframes roll{to{clip-path:inset(0 0 0 0)}}
+.name{position:absolute;inset:auto auto auto 0;inset-block-start:24%;inset-inline:20px 20px;width:auto;height:auto;text-align:center;color:var(--on,#1f1d1a);transition:color .6s;pointer-events:none}
+.name b{display:block;font:700 clamp(64px,21vw,88px)/.8 Karantina,Heebo,sans-serif;letter-spacing:0}
+.name span{font-size:14px;opacity:.8}
+.top{color:var(--on,#1f1d1a);transition:color .6s}
+.sw{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-bottom:16px}
+.sw button{aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);transition:transform .3s,box-shadow .3s}
+.sw button.on{transform:scale(1.08);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.sz{display:flex;gap:6px;background:#E6DFD3;border-radius:13px;padding:4px;margin-bottom:14px}
+.sz button{flex:1;min-height:42px;border-radius:10px;font-weight:600;font-size:15px}.sz .on{background:#fff}
+</style></head><body><div class="shell"><main class="app">
+<div class="top"><span class="brand">גוון</span><small>צבע ושיפוצים</small></div>
+<div class="room"><img src="../img/paint.webp" alt="סלון עם קיר גדול"><div class="coat"></div><div class="name"><b></b><span>ככה זה ייראה אצלכם</span></div></div>
+<div class="panel"><div class="sw" role="group" aria-label="גוונים"></div>
+<div class="sz" role="group" aria-label="גודל"><button data-m="26">קיר אחד</button><button data-m="74">סלון</button><button data-m="260">כל הבית</button></div>
+<button class="go"><span>לקבל הצעה</span><span class="price" style="font-size:20px"></span></button></div>
+</main></div><script src="../base.js"></script><script>
+const C=[['חרסית','#C98468',0],['מרווה','#A3B094',0],['דיו','#33475E',1],['חמאה','#EBD08F',0],['ורד עתיק','#D3A5A2',0],['יער','#4B6350',1],['לבנדר','#B3AACD',0],['חול','#D9C7AD',0]];
+let m=74,k=0;const price=()=>Demo.count($('.price'),m*34);
+$('.sw').innerHTML=C.map(([n,c])=>`<button style="--c:${c}" aria-label="${n}"></button>`).join('');
+function pick(i){k=i;$$('.sw button').forEach((b,j)=>b.classList.toggle('on',i===j));const l=document.createElement('i');l.style.background=C[i][1];l.className='in';$('.coat').append(l);setTimeout(()=>{while($('.coat').children.length>1&&$('.coat').lastChild===l)$('.coat').firstChild.remove()},1050);$('.name b').textContent=C[i][0];$('.app').style.setProperty('--on',C[i][2]?'#fff':'#1f1d1a');$('.app').style.setProperty('--sb',C[i][2]?'#fff':'#1f1d1a')}
+$$('.sw button').forEach((b,i)=>b.onclick=()=>pick(i));
+function size(b){m=+b.dataset.m;$$('.sz button').forEach(x=>x.classList.toggle('on',x===b));price()}
+$$('.sz button').forEach(b=>b.onclick=()=>size(b));
+$('.go').onclick=()=>Demo.done('ההצעה אצלכם',`גוון ${C[k][0]}, ${m} מ״ר\n${nis(m*34)} כולל צבע ועבודה\nהצבעי מקבל את הכול מסודר`);
+const reset=()=>{pick(0);size($$('.sz button')[1])};reset();
+Demo.init({name:'צבע ושיפוצים',title:'רואים את הצבע על הקיר לפני שצובעים.',text:'הלקוח בוחר גוון, רואה אותו בסלון ומקבל מחיר. מתאים לצבעים, לשיפוצניקים ולחנויות צבע.',reset,steps:['.sw button:nth-child(3)',700,'.sw button:nth-child(4)',700,'.sw button:nth-child(6)',600,'.sz button:nth-child(3)',500,'.go']});
+</script></body>
+</html>

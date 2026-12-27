@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מחליפים בד, והכיסא מתחלף | הדגמה של POSIBL</title>
+<meta name="description" content="חנות אונליין לרהיטים: בוחרים בד, רואים את הכיסא משתנה ומוסיפים לסל.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="מחליפים בד, והכיסא מתחלף"><meta property="og:description" content="חנות אונליין לרהיטים: בוחרים בד, רואים את הכיסא משתנה ומוסיפים לסל.">
+<meta property="og:url" content="https://posibl.co.il/demo/shop/"><meta property="og:image" content="https://posibl.co.il/img/demo/shop.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--a:#2B1B12;--bg:#F4EDE4;--page:#E8D8C6;--ink:#2B1B12;--rad:99px}
+.pic{container-type:size;position:relative;flex:1;min-height:0;overflow:hidden;margin-top:-62px}.embed .pic{margin-top:-104px}
+.im{position:absolute;left:50%;top:50%;translate:-50% -50%;aspect-ratio:1200/896;width:max(100cqw,133.93cqh)}
+.im>*{position:absolute;inset:0;width:100%;height:100%}
+.fab{-webkit-mask:url(../img/chair-mask.webp) center/100% 100%;mask:url(../img/chair-mask.webp) center/100% 100%;mix-blend-mode:multiply;transition:background .6s}
+.pic h1{position:absolute;top:17%;inset-inline:0;text-align:center;font:700 clamp(80px,25vw,110px)/.8 Karantina,Heebo,sans-serif;color:var(--fc);transition:color .6s;mix-blend-mode:multiply}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:12px 0 16px}.sw button{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%),var(--c);transition:transform .3s,box-shadow .3s}
+.sw .on{transform:scale(1.06);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.go{justify-content:space-between}.go .price{font-size:20px}
+.cart{position:relative;font-weight:700;font-size:15px;border:1.5px solid;border-radius:99px;padding:5px 14px}
+.wide .card{background:var(--bg)}.wide .im{left:38%;width:max(124cqw,133.93cqh)}.wide .pic{background:#cbbdab}.wide .pic h1{inset-inline:40px auto;top:17%;text-align:start;font-size:130px}
+</style></head><body><div class="shell"><main class="app">
+<div class="top"><span class="brand">בית כהה</span><span class="cart">סל <b class="n">0</b></span></div>
+<div class="pic stagepic"><div class="im"><img src="../img/chair.webp" alt="כורסה מעוצבת"><div class="fab"></div></div><h1></h1></div>
+<div class="panel card"><div class="row"><h2 style="font-size:23px">כורסת ענן</h2><span style="font-size:14.5px">משלוח תוך 9 ימים</span></div><div class="sw" role="group" aria-label="בדים"></div><button class="go"><span>להוסיף לסל</span><span class="price"></span></button></div>
+</main></div><script src="../base.js"></script><script>
+const C=[['חמרה','#C4583A',1890],['זית','#7C8446',1890],['שמנת','#F2E8D6',1790],['ים','#2F6476',1990],['חרדל','#DDA22F',1890],['שזיף','#6E3B57',1990]];let k=0;
+$('.sw').innerHTML=C.map(([n,c])=>`<button style="--c:${c}" aria-label="${n}"></button>`).join('');
+function pick(i){k=i;$$('.sw button').forEach((b,j)=>b.classList.toggle('on',i===j));$('.fab').style.background=C[i][1];$('.pic h1').textContent=C[i][0];$('.app').style.setProperty('--fc',i===2?'#9c8a70':C[i][1]);Demo.count($('.price'),C[i][2])}
+$$('.sw button').forEach((b,i)=>b.onclick=()=>pick(i));
+$('.go').onclick=()=>{$('.n').textContent=1;Demo.done('בסל שלכם',`כורסת ענן בבד ${C[k][0]}\n${nis(C[k][2])}, עד 6 תשלומים\nתשלום מאובטח באתר`)};
+const reset=()=>{pick(0);$('.n').textContent=0};reset();
+Demo.init({site:1,name:'חנות אונליין',title:'מחליפים בד. והכיסא מתחלף.',text:'חנות אונליין שמוכרת: הלקוח בוחר בד, רואה בדיוק מה הוא קונה ומשלם. מתאים לרהיטים, לאופנה ולכל מוצר עם גרסאות.',reset,steps:['.sw button:nth-child(4)',600,'.sw button:nth-child(5)',600,'.sw button:nth-child(2)',600,'.sw button:nth-child(6)',700,'.go']});
+</script></body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מודדים את הלק לפני שקובעים תור | הדגמה של POSIBL</title>
+<meta name="description" content="אפליקציה לקוסמטיקאית ולמניקוריסטית: מדידת צבע על היד וקביעת תור.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="מודדים את הלק לפני שקובעים תור"><meta property="og:description" content="אפליקציה לקוסמטיקאית ולמניקוריסטית: מדידת צבע על היד וקביעת תור.">
+<meta property="og:url" content="https://posibl.co.il/demo/nails/"><meta property="og:image" content="https://posibl.co.il/img/demo/nails.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--a:#7E2A3C;--bg:#F6ECE6;--page:#EBD6CC;--ink:#3b1c22;--fh:"Frank Ruhl Libre";--rad:99px}
+.hand{position:relative;flex:1;min-height:0;overflow:hidden;margin-top:-62px}.embed .hand{margin-top:-104px}
+.hand>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 72%}
+.pol{-webkit-mask:url(../img/nails-mask.webp) 35% 72%/cover;mask:url(../img/nails-mask.webp) 35% 72%/cover;mix-blend-mode:multiply;transition:background .5s}
+.hand h1{inset:auto 20px 34px 20px;width:auto;height:auto;font-size:clamp(34px,10vw,42px);font-weight:500;color:#fff;text-shadow:0 2px 20px rgba(60,20,20,.55)}
+.panel{background:var(--bg);border-radius:28px 28px 0 0;margin-top:-24px}
+.sw{display:flex;justify-content:space-between;margin-bottom:14px}
+.sw button{width:42px;height:54px;border-radius:22px 22px 14px 14px;background:linear-gradient(115deg,rgba(255,255,255,.55) 12%,transparent 34%),var(--c);transition:transform .3s,box-shadow .3s}
+.sw .on{transform:translateY(-7px);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--a)}
+.lb{font-size:14px;margin-bottom:8px;font-weight:500}
+.sl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.sl button{min-height:44px;border-radius:14px;background:#fff;font-weight:600}.sl .on{background:var(--ink);color:#fff}.sl button:disabled{opacity:.4;text-decoration:line-through}
+</style></head><body><div class="shell"><main class="app">
+<div class="top"><span class="brand">לונה</span><small>סטודיו לציפורניים</small></div>
+<div class="hand"><img src="../img/nails.webp" alt="יד עם לק"><div class="pol"></div><h1></h1></div>
+<div class="panel"><div class="sw" role="group" aria-label="צבעי לק"></div><p class="lb">יום חמישי, מתי נוח?</p><div class="sl"><button>10:00</button><button disabled>12:30</button><button>15:00</button><button>18:30</button></div><button class="go">לקבוע תור</button></div>
+</main></div><script src="../base.js"></script><script>
+const C=[['דובדבן','#A3122E'],['קפה','#6B4032'],['ורוד סוכר','#F093AE'],['ים עמוק','#1E4A78'],['פיסטוק','#A9C078'],['לילה','#29222e'],['אפרסק','#FF9C74']];let k=0,t='';
+$('.sw').innerHTML=C.map(([n,c])=>`<button style="--c:${c}" aria-label="${n}"></button>`).join('');
+function pick(i){k=i;$$('.sw button').forEach((b,j)=>b.classList.toggle('on',i===j));$('.pol').style.background=C[i][1];$('.hand h1').textContent=C[i][0]}
+function slot(b){t=b?b.textContent:'';$$('.sl button').forEach(x=>x.classList.toggle('on',x===b));$('.go').disabled=!b;$('.go').textContent=b?`לקבוע ל-${t}`:'בחרו שעה'}
+$$('.sw button').forEach((b,i)=>b.onclick=()=>pick(i));$$('.sl button').forEach(b=>b.onclick=()=>slot(b));
+$('.go').onclick=()=>Demo.done('נקבע לך תור',`יום חמישי ב-${t}\nלק ג׳ל, ${C[k][0]}\nתזכורת תישלח יום לפני`);
+const reset=()=>{pick(0);slot(null)};reset();
+Demo.init({name:'סטודיו לציפורניים',title:'מודדים את הלק. וקובעים תור.',text:'הלקוחה רואה את הצבע על היד, בוחרת שעה פנויה ומקבלת תזכורת. מתאים לקוסמטיקה, למניקור ולמספרות.',reset,steps:['.sw button:nth-child(4)',500,'.sw button:nth-child(3)',500,'.sw button:nth-child(5)',500,'.sw button:nth-child(7)',500,'.sl button:nth-child(3)',300,'.go']});
+</script></body>
+</html>

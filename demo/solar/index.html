@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>כמה הגג שלכם שווה? | הדגמה של POSIBL</title>
+<meta name="description" content="אתר לחברה סולארית: גוררים את החשבון ורואים את הגג מתמלא בפאנלים.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="כמה הגג שלכם שווה?"><meta property="og:description" content="אתר לחברה סולארית: גוררים את החשבון ורואים את הגג מתמלא בפאנלים.">
+<meta property="og:url" content="https://posibl.co.il/demo/solar/"><meta property="og:image" content="https://posibl.co.il/img/demo/solar.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--a:#FFC700;--ao:#1d1a05;--bg:#10233A;--page:#F3DE8C;--ink:#fff;--f:Rubik;--rad:14px}
+.app{color:#fff}
+.pic{container-type:size;position:relative;flex:1;min-height:0;overflow:hidden;margin-top:-62px}.embed .pic{margin-top:-104px}
+.im{position:absolute;left:50%;top:50%;translate:-59% -50%;aspect-ratio:1200/896;width:max(100cqw,133.93cqh)}
+.im img{position:absolute;inset:0;width:100%;height:100%}.im .p{clip-path:inset(var(--cut,60%) 0 0 0);transition:clip-path .35s cubic-bezier(.3,0,.2,1)}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,30,60,.55),transparent 32%);pointer-events:none}
+.panel{background:var(--bg)}
+.panel h1{font-size:18px;font-weight:500}.big{font-size:clamp(40px,12vw,50px);font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--a);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:linear-gradient(#ffffff40,#ffffff40) center/100% 6px no-repeat;border-radius:9px;direction:ltr;touch-action:pan-y;margin:2px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--a);border:5px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--a);border:5px solid #fff}
+.wide .im{translate:-50% -50%;left:44%;width:max(112cqw,133.93cqh)}
+</style></head><body><div class="shell"><main class="app">
+<div class="top"><span class="brand">גג זהב</span><small>אנרגיה סולארית</small></div>
+<div class="pic stagepic"><div class="im"><img src="../img/solar.webp" alt="בית עם גג רעפים"><img class="p" src="../img/solar-p.webp" alt=""></div></div>
+<div class="panel card"><h1>הגג יכול לחסוך לכם בשנה</h1><div class="big"></div><div class="row" style="font-size:15.5px;margin-top:6px"><span>חשבון חשמל חודשי</span><b class="bl"></b></div><input type="range" min="200" max="1600" step="10" aria-label="חשבון חשמל חודשי"><button class="go"><span class="gt"></span></button></div>
+</main></div><script src="../base.js"></script><script>
+const r=$('input');let n=0;
+function set(v){r.value=v;v=+r.value;const q=Math.max(1,Math.round((v-200)/1400*6)+1);n=q*6;$('.im').style.setProperty('--cut',(65.2-q*4.75)+'%');const s=Math.round(v*12*.72/10)*10;$('.big').textContent=nis(s);$('.bl').textContent=nis(v);$('.gt').textContent=`לתאם מדידת גג ל-${n} פאנלים`}
+r.oninput=()=>set(+r.value);
+$('.go').onclick=()=>Demo.done('המודד בדרך',`${n} פאנלים, חיסכון של כ-${$('.big').textContent} בשנה\nנתקשר היום לתאם מדידה`);
+const reset=()=>set(420);reset();
+const go=(a,b)=>async ok=>{for(let i=0;i<=80&&ok();i++){const t=i/80,e=t*t*(3-2*t);set(a+(b-a)*e);const q=r.getBoundingClientRect();Demo.moveTo(q.left+17+(q.width-34)*(r.value-200)/1400,q.top+q.height/2);await new Promise(x=>setTimeout(x,22))}};
+Demo.init({site:1,name:'אנרגיה סולארית',title:'כמה הגג שלכם שווה? גוררים ורואים.',text:'מחשבון שהופך מתעניינים לפניות: גוררים את החשבון, הגג מתמלא והחיסכון עולה. מתאים לכל שירות עם הצעת מחיר.',reset,steps:[go(420,1600),500,go(1600,900),700,'.go']});
+</script></body>
+</html>

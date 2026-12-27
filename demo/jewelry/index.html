@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שביב תכשיטים | הדגמה של POSIBL</title>
+<meta name="description" content="חנות תכשיטים להדגמה: כל תכשיט הוא מודל תלת ממד שאפשר לסובב, להחליף בו זהב ואבן ולהזמין.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="תכשיטים שמסובבים לפני שקונים"><meta property="og:description" content="חנות להדגמה: כל תכשיט הוא מודל תלת ממד שאפשר לסובב, להחליף בו זהב ואבן ולהזמין.">
+<meta property="og:url" content="https://posibl.co.il/demo/jewelry/"><meta property="og:image" content="https://posibl.co.il/img/demo/jewelry.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Miriam+Libre:wght@400;500;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#C7D3DC;--lt:#D9E2E8;--ink:#14212B;--mid:#40525F;--ln:rgba(20,33,43,.22);--gold:#8A5A12;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);scroll-behavior:auto}
+body{font:400 17px/1.55 Assistant,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:"Miriam Libre",Assistant,sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px;border-radius:4px}
+.w{width:min(1280px,100% - 40px);margin-inline:auto}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;background:#14161F;color:#ECEEF6;font-size:14px;position:relative;z-index:21}.cta .lg{display:flex;align-items:center;gap:8px}.cta img{width:24px}.cta .b{background:#ECEEF6;color:#14161F;font-weight:700;border-radius:10px;padding:9px 14px}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 60%,transparent)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.lo{font:500 31px/1 "Miriam Libre";letter-spacing:-.05em}
+header nav{display:flex;gap:26px;margin-inline-end:auto;font-size:16.5px}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.bag{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:600}.bag b{min-width:26px;height:26px;border-radius:99px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;transition:scale .3s}.bag.hit b{scale:1.45}
+canvas{display:block;width:100%;height:100%}
+/* story */
+.st{position:relative;height:340vh;margin-top:-74px}.st .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.st canvas{position:absolute;inset:0}
+.st .tx{position:absolute;inset-inline-start:max(20px,50vw - 640px);top:50%;translate:0 -50%;width:min(470px,44vw);opacity:0;visibility:hidden;transition:opacity .45s,transform .7s var(--ease),visibility 0s .45s;transform:translateY(40px)}
+.st .tx.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .1s,transform .7s .1s var(--ease)}
+.st h1,.st h2{font-size:clamp(46px,6.4vw,92px)}.st p{font-size:19px;margin-top:18px;max-width:360px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;transition:transform .25s var(--ease)}.btn:hover{transform:translateY(-2px)}.btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.st .btn{margin-top:26px}
+/* shop */
+.hd{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:70px 0 26px}.hd h2,.pg h1{font-size:clamp(38px,5vw,68px)}
+.fl{display:flex;gap:4px;flex-wrap:wrap}.fl button{min-height:44px;padding:0 16px;border-radius:99px;font-size:16.5px}.fl .on{background:var(--ink);color:#fff}
+.gr{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.it{grid-column:span 4;position:relative;background:var(--lt);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.it.big{grid-column:span 8}.it .cv{height:clamp(300px,29vw,420px)}
+.it .m{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 20px 18px}.it h3{font-size:24px}.it small{display:block;font-size:15.5px;color:var(--mid)}.it .pr{font-weight:600;font-size:18px;white-space:nowrap}
+.it::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 2px var(--ink);opacity:0;transition:opacity .25s;pointer-events:none}.it:hover::after{opacity:1}
+/* bench */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:120px 0}.ab h2{font-size:clamp(36px,4.6vw,62px)}.ab p{margin-top:18px;max-width:480px;font-size:18.5px}.ab .cv{height:520px}
+.ab .en{display:flex;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}.ab input,.ent{width:120px;min-height:58px;border:0;border-bottom:2px solid var(--ink);background:none;font:400 32px "Miriam Libre";text-align:center;border-radius:0}
+/* product */
+.pr-w{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start;padding-bottom:90px}
+.vw{position:sticky;top:84px;height:calc(100vh - 130px);min-height:460px;background:var(--lt);border-radius:6px;overflow:hidden;cursor:grab;touch-action:pan-y}.vw:active{cursor:grabbing}.vw .hint{position:absolute;bottom:16px;inset-inline:0;text-align:center;font-size:15px;color:var(--mid);pointer-events:none;transition:opacity .4s}
+.inf{padding-top:20px}.inf h1{font-size:clamp(46px,5vw,70px)}.inf .k{font-size:18px;color:var(--mid)}.inf .P{font-size:29px;font-weight:600;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.op{border:0;margin-top:26px}.op legend{font-weight:600;margin-bottom:10px}.op legend span{font-weight:400;color:var(--mid)}
+.ch{display:flex;gap:10px;flex-wrap:wrap}.dot{width:50px;height:50px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(20,33,43,.2);transition:box-shadow .2s}.dot.on{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--ink)}.dot.g{border-radius:12px}
+.sz{min-width:48px;min-height:48px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--ln)}.sz.on{background:var(--ink);color:#fff}
+.inf .btn{width:100%;margin-top:30px}.inf ul{list-style:none;margin-top:28px;border-top:1px solid var(--ln)}.inf li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--ln)}.inf li b{font-weight:600}
+/* cart, checkout */
+.pg{padding:50px 0 100px;min-height:72vh}.two{display:grid;grid-template-columns:1.3fr .7fr;gap:60px;margin-top:36px;align-items:start}
+.ln{display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--ln)}.ln canvas{height:120px;background:var(--lt);border-radius:6px}.ln h3{font-size:23px}.ln small{color:var(--mid);font-size:15.5px;display:block}.ln button{text-decoration:underline;text-underline-offset:4px;min-height:40px}
+.sm{background:var(--lt);border-radius:6px;padding:26px}.sm div{display:flex;justify-content:space-between;padding:7px 0}.sm .t{font-size:23px;font-weight:700;border-top:1px solid var(--ln);margin-top:10px;padding-top:16px}.sm .btn{width:100%;margin-top:18px}
+.gf{display:flex;gap:12px;align-items:center;padding:18px 0;border-block:1px solid var(--ln);cursor:pointer}.gf input{width:22px;height:22px;accent-color:var(--ink)}
+.fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.fm label{display:grid;gap:6px;font-weight:600;font-size:16px}.fm .f{grid-column:1/-1}.fm input:not([type=radio]){width:100%;min-width:0;min-height:54px;border:1px solid var(--ln);background:var(--lt);border-radius:8px;padding:0 14px;font-weight:400;font-size:17px}
+.py{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.py label{position:relative;display:grid;place-items:center;min-height:54px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--ln);cursor:pointer}.py input{position:absolute;opacity:0;inset:0}.py label:has(:checked){background:var(--ink);color:#fff}
+.nt{font-size:15.5px;color:var(--mid)}
+.th{display:grid;justify-items:center;text-align:center}.th .cv{width:min(460px,90vw);height:min(400px,80vw)}
+footer{border-top:1px solid var(--ln);padding:34px 0 44px}footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:860px){
+  header nav{display:none}.w{width:calc(100% - 32px)}header .w{height:64px}.st{margin-top:-64px;height:300vh}
+  .st .pin::after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(transparent,var(--bg) 42%)}.st .tx{z-index:2;top:auto;bottom:64px;translate:none;width:auto;inset-inline:16px;text-align:center}.st h1,.st h2{font-size:clamp(40px,11.5vw,54px)}.st p{margin:12px auto 0;font-size:17.5px;max-width:320px}.st .btn{margin-top:16px}
+  .gr{gap:10px;grid-template-columns:1fr 1fr}.it{grid-column:span 1}.it.big{grid-column:span 2}.it .cv{height:46vw}.it.big .cv{height:74vw}.it .m{display:block;padding:0 12px 14px}.it h3{font-size:21px}.it small{font-size:14.5px;line-height:1.3}.it .pr{font-size:16.5px}
+  .hd{padding-top:44px}.fl{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none;width:100vw}.fl button{flex:none}
+  .ab{grid-template-columns:1fr;gap:10px;padding:70px 0}.ab .cv{height:92vw;order:-1}
+  .pr-w{grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:50px}.vw{position:relative;top:0;height:104vw;min-height:0;margin-inline:-16px;border-radius:0}.two{grid-template-columns:minmax(0,1fr);gap:30px}.pg{padding-top:24px}
+  .ln{grid-template-columns:84px 1fr auto;gap:12px}.ln canvas{height:84px}
+}
+.embed .cta{display:none}html.embed{overflow:hidden}
+@media(max-width:860px){.embed header{padding-top:40px}.embed .st{margin-top:-104px}}
+</style>
+</head>
+<body>
+<div class="cta"><a class="lg" href="../../"><img src="../../img/brand/posibl-mark.svg" alt=""><span>הדגמה של POSIBL</span></a><a class="b" id="want">רוצה כזה לעסק שלי</a></div>
+<header><div class="w"><a class="lo" href="#/">שביב</a><nav><a href="#/shop">הקולקציה</a><a href="#/p/seal">חריטה אישית</a><a href="#/p/dawn">טבעות אירוסין</a></nav><a class="bag" href="#/cart">הסל <b id="n">0</b></a></div></header>
+<main id="v"></main>
+<footer><div class="w"><span class="lo">שביב</span><span>עסק מומצא, להדגמה בלבד. האתר והדגמים נבנו ב-POSIBL.</span></div></footer>
+<script type="module">
+import {METALS, GEMS} from './catalog.js';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], nis = n => '₪' + n.toLocaleString('en-US');
+const embed = self !== top, still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth <= 860, main = $('#v');
+document.documentElement.classList.toggle('embed', embed);
+$('#want').href = 'https://wa.me/972547944234?text=' + encodeURIComponent('היי, ראיתי את חנות התכשיטים להדגמה באתר של POSIBL ואני רוצה משהו כזה לעסק שלי');
+const P = {
+  dawn: {n: 'שחר', k: 'טבעת סוליטר', t: 'ring', p: 8900, g: 'diamond', d: [['אבן', 'ליטוש עגול, 57 פאות'], ['שיבוץ', 'שש שיניים'], ['זהב', '14 קראט']]},
+  drop: {n: 'טיפה', k: 'שרשרת עם הילת יהלומים', t: 'neck', p: 7400, g: 'ruby', d: [['אבן', 'ליטוש טיפה'], ['הילה', '26 יהלומים'], ['אורך', '45 ס״מ']]},
+  links: {n: 'חוליות', k: 'צמיד זהב', t: 'brac', p: 3600, d: [['חוליות', '26, בעבודת יד'], ['משקל', '11 גרם'], ['היקף', '18 ס״מ']]},
+  cascade: {n: 'מפל', k: 'עגילים נופלים', t: 'ear', p: 8200, g: 'sapphire', d: [['אבנים', '5 בכל עגיל'], ['אורך', '32 מ״מ'], ['סגירה', 'פרפר']]},
+  orbit: {n: 'מסלול', k: 'טבעת נצח', t: 'ring', p: 5400, d: [['יהלומים', '30, מסביב'], ['רוחב', '2.6 מ״מ'], ['זהב', '14 קראט']]},
+  stream: {n: 'זרם', k: 'צמיד טניס', t: 'brac', p: 12800, d: [['יהלומים', '40'], ['שיבוץ', 'ארבע שיניים'], ['היקף', '18 ס״מ']]},
+  stem: {n: 'גבעול', k: 'טבעת שזורה', t: 'ring', p: 6200, g: 'emerald', d: [['אבן', 'ליטוש מדורג'], ['פרט', 'ארבעה עלים'], ['זהב', '14 קראט']]},
+  seal: {n: 'חותם', k: 'טבעת עם חריטה אישית', t: 'ring', p: 2900, e: 1, d: [['חריטה', 'עד 3 אותיות, כלולה'], ['משקל', '7 גרם'], ['זהב', '14 קראט']]},
+  pearl: {n: 'גאות', k: 'שרשרת פנינה', t: 'neck', p: 2100, d: [['פנינה', '10 מ״מ'], ['תליון', 'כיפת זהב ויהלום'], ['אורך', '45 ס״מ']]},
+  rope: {n: 'סלסול', k: 'עגילי חישוק', t: 'ear', p: 1900, d: [['קוטר', '22 מ״מ'], ['מבנה', 'שלושה גדילים שזורים'], ['זהב', '14 קראט']]}
+};
+const GP = {diamond: 0, sapphire: -900, emerald: -600, ruby: -700}, MP = {yellow: 0, rose: 0, white: 250};
+const price = (id, m, g) => P[id].p + MP[m] + (P[id].g ? GP[g] - GP[P[id].g] : 0);
+
+/* ---------- one WebGL renderer draws every piece into plain 2D canvases ---------- */
+// The page opens with a still picture of every piece; the live model takes over once its shaders are ready.
+let THREE, J, R, env, cam, RW = 0, RH = 0, firstDraw; const pool = {}, drawn = new Promise(r => firstDraw = r);
+async function boot() {
+  [THREE, J] = await Promise.all([import('three'), import('./jewels.js')]);
+  const r = new THREE.WebGLRenderer({antialias: true, alpha: true, powerPreference: 'high-performance'}); r.toneMapping = THREE.ACESFilmicToneMapping; r.setClearColor(0, 0); r.setPixelRatio(1);
+  r.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); R = null; views.forEach(still2); setTimeout(() => location.reload(), 800); });
+  env = J.studio(r); cam = new THREE.PerspectiveCamera(26, 1, .1, 60); R = r;
+}
+let making = false;
+function piece(id) { // null until the model is built and compiled
+  const p = pool[id]; if (p) return p.ok ? p : null; if (making || !R) return null; making = true;
+  const s = new THREE.Scene(), o = J.build(id, env, {mobile: small}); s.add(o); if (o.userData.floor) o.add(J.shadow(R, o));
+  const q = pool[id] = {s, o, u: o.userData, ok: false}, done = () => { q.ok = true; making = false; }; R.compileAsync(s, cam).then(done, done); return null;
+}
+const views = new Set;
+const still2 = v => { v.live = false; v.cv.width = v.cv.width; Object.assign(v.cv.style, {background: `url(img/${v.id}.webp) ${v.pos || '50% 50%'}/${v.size || 'contain'} no-repeat`}); };
+function view(cv, id, o = {}) { const v = Object.assign({cv, id, x: cv.getContext('2d'), rot: 0, tilt: 0, zoom: 1, m: 'yellow', g: P[id].g, dirty: true}, o); views.add(v); still2(v); return v; }
+function draw(v) {
+  const r = v.cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr); if (!w || !h) return; const pc = piece(v.id); if (!pc) return;
+  if (v.cv.width !== w || v.cv.height !== h) { v.cv.width = w; v.cv.height = h; }
+  if (w > RW || h > RH) { RW = Math.max(w, RW); RH = Math.max(h, RH); R.setSize(RW, RH, false); }
+  const {s, o, u} = pc; u.metal(v.m); if (v.g) u.gem(v.g); if (u.engrave && u.last !== (v.e || 'ש')) { u.last = v.e || 'ש'; u.engrave(u.last); }
+  const as = w / h, half = Math.tan(13 * Math.PI / 180), d = u.size / half * Math.max(1, (v.fitw ?? 1) / as) / v.zoom, el = Math.min(1.45, Math.max(u.floor ? .06 : -.9, (u.flatLay ? .6 : u.floor ? .26 + u.tilt : .02) + v.tilt)), my = (u.mid ?? u.y) + (v.dy || 0);
+  cam.aspect = as; cam.position.set(0, my + Math.sin(el) * d, Math.cos(el) * d); cam.lookAt(0, my, 0); cam.setViewOffset(w, h, -(v.ox || 0) * w, -(v.oy || 0) * h, w, h); cam.updateProjectionMatrix();
+  o.rotation.y = (u.flatLay ? .4 : u.floor ? -.6 : .12) + (u.swing ? Math.sin(v.rot) * 1.1 : v.rot);
+  if (u.stone && v.lift !== undefined) { u.y0 ??= u.stone.position.y; u.stone.position.y = u.y0 + v.lift; } else if (u.y0) u.stone.position.y = u.y0;
+  R.setViewport(0, 0, w, h); R.setScissor(0, 0, w, h); R.setScissorTest(true); R.clear(); R.render(s, cam);
+  v.x.clearRect(0, 0, w, h); v.x.drawImage(R.domElement, 0, RH - h, w, h, 0, 0, w, h); v.dirty = false; if (!v.live) { v.live = true; v.cv.style.background = ''; firstDraw(); }
+}
+let sy = scrollY; const ticks = new Set;
+(function loop(t) { const dy = scrollY - sy; sy = scrollY; ticks.forEach(f => f(t)); let n = 0;
+  for (const v of views) { if (!v.cv.isConnected) { views.delete(v); continue; } const r = v.cv.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) continue;
+    if (v.grid) { v.vel = (v.vel || 0) * .93 + (still ? 0 : dy * .00022) + (v.hov && !still ? .0016 : 0); if (Math.abs(v.vel) > .0004) { v.rot += v.vel; v.dirty = true; } }
+    if (v.dirty && R && n < 7) { draw(v); n++; } }
+  requestAnimationFrame(loop); })(0);
+addEventListener('resize', () => views.forEach(v => v.dirty = true)); document.fonts?.ready.then(() => { if (pool.seal) pool.seal.u.last = null; views.forEach(v => v.dirty = true); });
+
+/* ---------- cart ---------- */
+let cart = []; try { cart = JSON.parse(sessionStorage.shaviv || '[]').filter(l => P[l.id]); } catch {}
+const save = () => { try { sessionStorage.shaviv = JSON.stringify(cart); } catch {} $('#n').textContent = cart.length; }; save();
+const total = () => cart.reduce((s, l) => s + price(l.id, l.m, l.g), 0), desc = l => [METALS[l.m].name, l.g && GEMS[l.g].name, l.s && 'מידה ' + l.s, l.e && `חריטה "${l.e}"`].filter(Boolean).join(', ');
+
+/* ---------- pages ---------- */
+const TY = [['', 'הכול'], ['ring', 'טבעות'], ['neck', 'שרשראות'], ['ear', 'עגילים'], ['brac', 'צמידים']];
+function grid(el, type = '') {
+  el.innerHTML = Object.entries(P).filter(([, p]) => !type || p.t === type).map(([id, p], i) => `<a class="it ${!type && (i === 0 || i === 5) ? 'big' : ''}" href="#/p/${id}"><div class="cv"><canvas role="img" aria-label="${p.k} ${p.n}"></canvas></div><div class="m"><h3>${p.n}<small style="font-family:Assistant;letter-spacing:0">${p.k}</small></h3><span class="pr">${nis(p.p)}</span></div></a>`).join('');
+  $$('.it', el).forEach(a => { const v = view($('canvas', a), a.getAttribute('href').slice(4), {grid: 1, zoom: .86}); a.onpointerenter = e => e.pointerType === 'mouse' && (v.hov = 1); a.onpointerleave = () => v.hov = 0; });
+}
+const shopBlock = `<section class="w" id="shop"><div class="hd"><h2>הקולקציה</h2><div class="fl" role="group" aria-label="סינון">${TY.map(([k, n], i) => `<button data-t="${k}" class="${i ? '' : 'on'}">${n}</button>`).join('')}</div></div><div class="gr"></div></section>`;
+const wireShop = () => { const g = $('.gr'); grid(g); $$('.fl button').forEach(b => b.onclick = () => { $$('.fl button').forEach(x => x.classList.toggle('on', x === b)); grid(g, b.dataset.t); }); };
+const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const pages = {
+  home() {
+    main.innerHTML = `<section class="st"><div class="pin"><canvas role="img" aria-label="טבעת יהלום מסתובבת"></canvas>
+      <div class="tx on"><h1>תכשיט שמסובבים לפני שקונים</h1><p>כל פריט כאן הוא דגם תלת ממד. מחליפים זהב, מחליפים אבן, ורואים בדיוק מה מגיע הביתה.</p><a class="btn" href="#/shop">לקולקציה</a></div>
+      <div class="tx"><h2>57 פאות. כולן תופסות אור.</h2><p>הליטוש העגול של טבעת שחר, מקרוב. גללו לאט ותראו את האור זז.</p></div>
+      <div class="tx"><h2>אותה טבעת, בזהב שלכם.</h2><p>צהוב, ורוד או לבן. עם יהלום, ספיר, אמרלד או רובי.</p><a class="btn" href="#/p/dawn">לעצב את שחר</a></div></div></section>${shopBlock}
+      <section class="w ab"><div><h2>האות שלך, חרוטה בזהב</h2><p>כתבו עד שלוש אותיות וראו אותן על טבעת החותם. ככה בדיוק היא תצא מהסדנה.</p><div class="en"><input id="he" maxlength="3" value="נ" aria-label="אותיות לחריטה"><a class="btn o" href="#/p/seal">לטבעת חותם</a></div></div><div class="cv"><canvas role="img" aria-label="טבעת חותם עם חריטה"></canvas></div></section>`;
+    const st = $('.st'), tx = $$('.tx'), v = view($('.st canvas'), 'dawn', innerWidth <= 860 ? {lift: 0, pos: '50% calc(50% - 17vh)', size: 'auto 77%'} : {lift: 0, pos: 'calc(50% - 20vw) calc(50% + 2vh)', size: 'auto 100%'}), n = innerWidth <= 860; let q = -1;
+    const f = () => { if (!st.isConnected) return ticks.delete(f); const p = Math.min(1, Math.max(0, -st.getBoundingClientRect().top / (st.offsetHeight - innerHeight))); q = q < 0 ? p : q + (p - q) * .12; if (Math.abs(q - v.q) < .0002) return; v.q = q;
+      const a = sm(.16, .44, q), b = sm(.6, .82, q), z = a * (1 - b); v.rot = q * 5.2; v.lift = z * .42; v.zoom = (n ? .7 : .86) + z * (n ? .95 : 1.35); v.dy = z * 1.5; v.tilt = z * .42 + b * .12; v.ox = n ? 0 : -.2 + z * .02; v.oy = n ? -.17 : 0.02; v.fitw = n ? .62 : 1; v.m = q > .9 ? 'white' : q > .78 ? 'rose' : 'yellow'; v.g = q > .93 ? 'sapphire' : 'diamond'; v.dirty = true;
+      const k = q < .24 ? 0 : q < .66 ? 1 : 2; tx.forEach((e, i) => e.classList.toggle('on', i === k)); };
+    ticks.add(f); wireShop();
+    const s = view($('.ab canvas'), 'seal', {e: 'נ', grid: 1, zoom: .95}); $('#he').oninput = e => { s.e = e.target.value.trim(); s.dirty = true; };
+  },
+  shop() { main.innerHTML = shopBlock; wireShop(); },
+  p(id) {
+    const p = P[id]; if (!p) return location.hash = '#/shop'; const s = {id, m: 'yellow', g: p.g, s: p.t === 'ring' ? 53 : null, e: p.e ? 'ש' : null};
+    main.innerHTML = `<section class="w pr-w"><div class="vw"><canvas role="img" aria-label="${p.k} ${p.n}, גררו כדי לסובב"></canvas><span class="hint">גררו כדי לסובב</span></div><div class="inf"><p class="k">${p.k}</p><h1>${p.n}</h1><p class="P"></p>
+      <fieldset class="op"><legend>זהב <span class="mn"></span></legend><div class="ch">${Object.entries(METALS).map(([k, m]) => `<button class="dot" data-m="${k}" style="--c:${m.css}" aria-label="${m.name}"></button>`).join('')}</div></fieldset>
+      ${p.g ? `<fieldset class="op"><legend>אבן <span class="gn"></span></legend><div class="ch">${Object.entries(GEMS).map(([k, g]) => `<button class="dot g" data-g="${k}" style="--c:${g.css}" aria-label="${g.name}"></button>`).join('')}</div></fieldset>` : ''}
+      ${p.e ? `<fieldset class="op"><legend>חריטה <span>עד 3 אותיות</span></legend><input class="ent" maxlength="3" value="ש" aria-label="אותיות לחריטה"></fieldset>` : ''}
+      ${s.s ? `<fieldset class="op"><legend>מידה <span>היקף האצבע במ״מ</span></legend><div class="ch">${[49, 51, 53, 55, 57, 59].map(z => `<button class="sz" data-s="${z}">${z}</button>`).join('')}</div></fieldset>` : ''}
+      <button class="btn add">להוסיף לסל</button><ul>${p.d.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}<li><span>משלוח</span><b>חינם, תוך 5 ימים</b></li></ul></div></section>
+      <section class="w"><div class="hd" style="padding-top:20px"><h2>עוד מהסדנה</h2></div><div class="gr"></div></section>`;
+    const v = view($('.vw canvas'), id, {zoom: .9}), box = $('.vw');
+    const up = () => { Object.assign(v, {m: s.m, g: s.g, e: s.e, dirty: true}); $('.P').textContent = nis(price(id, s.m, s.g)); $('.mn').textContent = METALS[s.m].name; if (p.g) $('.gn').textContent = GEMS[s.g].name; $$('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === s.m)); $$('[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === s.g)); $$('[data-s]').forEach(b => b.classList.toggle('on', +b.dataset.s === s.s)); };
+    main.onclick = e => { const b = e.target.closest('[data-m],[data-g],[data-s]'); if (!b) return; if (b.dataset.m) s.m = b.dataset.m; if (b.dataset.g) s.g = b.dataset.g; if (b.dataset.s) s.s = +b.dataset.s; up(); }; up();
+    const en = $('.ent'); if (en) en.oninput = () => { s.e = en.value.trim(); up(); };
+    let vx = still ? 0 : .012, vy = 0, on = null, idle = !still; const f = () => { if (!box.isConnected) return ticks.delete(f); if (on) return; if (idle) vx += (.0045 - vx) * .03; else vx *= .95; vy *= .9; if (Math.abs(vx) + Math.abs(vy) > .0003) { v.rot += vx; v.tilt = Math.max(-.6, Math.min(1, v.tilt + vy)); v.dirty = true; } }; ticks.add(f);
+    box.onpointerdown = e => { on = [e.clientX, e.clientY]; idle = false; box.setPointerCapture(e.pointerId); $('.hint').style.opacity = 0; }; box.onpointermove = e => { if (!on) return; vx = (e.clientX - on[0]) * .009; vy = (e.clientY - on[1]) * .006; on = [e.clientX, e.clientY]; v.rot += vx; v.tilt = Math.max(-.6, Math.min(1, v.tilt + vy)); v.dirty = true; }; box.onpointerup = box.onpointercancel = () => on = null;
+    $('.add').onclick = () => { cart.push({...s}); save(); $('.bag').classList.add('hit'); setTimeout(() => $('.bag').classList.remove('hit'), 350); $('.add').textContent = 'בסל. לצפות בסל'; $('.add').onclick = () => location.hash = '#/cart'; };
+    const g = $('.gr'); g.innerHTML = Object.entries(P).filter(([k]) => k !== id).sort((a, b) => (b[1].t === p.t) - (a[1].t === p.t)).slice(0, small ? 4 : 3).map(([k, q]) => `<a class="it" href="#/p/${k}"><div class="cv"><canvas></canvas></div><div class="m"><h3>${q.n}</h3><span class="pr">${nis(q.p)}</span></div></a>`).join(''); $$('.it', g).forEach(a => view($('canvas', a), a.getAttribute('href').slice(4), {grid: 1, zoom: .86}));
+  },
+  cart() {
+    if (!cart.length) return main.innerHTML = '<section class="w pg"><h1>הסל ריק</h1><p style="margin:16px 0 26px">בחרו תכשיט, והוא יחכה לכם כאן.</p><a class="btn" href="#/shop">לקולקציה</a></section>';
+    main.innerHTML = `<section class="w pg"><h1>הסל שלך</h1><div class="two"><div>${cart.map((l, i) => `<div class="ln"><canvas></canvas><div><h3>${P[l.id].n}</h3><small>${desc(l).replace(/</g, '&lt;')}</small><button data-x="${i}">להסיר</button></div><b>${nis(price(l.id, l.m, l.g))}</b></div>`).join('')}<label class="gf"><input type="checkbox" checked>אריזת מתנה עם ברכה בכתב יד, חינם</label></div>
+      <div class="sm"><div><span>תכשיטים</span><span>${nis(total())}</span></div><div><span>משלוח מבוטח</span><span>חינם</span></div><div class="t"><span>סך הכול</span><span>${nis(total())}</span></div><a class="btn" href="#/checkout">לתשלום</a></div></div></section>`;
+    $$('.ln canvas').forEach((c, i) => view(c, cart[i].id, {...cart[i], cv: c, x: c.getContext('2d'), zoom: .9})); $$('[data-x]').forEach(b => b.onclick = () => { cart.splice(+b.dataset.x, 1); save(); pages.cart(); });
+  },
+  checkout() {
+    if (!cart.length) return location.hash = '#/cart';
+    main.innerHTML = `<section class="w pg"><h1>לאן לשלוח?</h1><form class="two"><div class="fm"><label>שם מלא<input required autocomplete="off" placeholder="דנה לוי"></label><label>טלפון<input required type="tel" dir="rtl" autocomplete="off" placeholder="050-0000000"></label><label class="f">כתובת<input required autocomplete="off" placeholder="רחוב, מספר ועיר"></label><label class="f">ברכה למתנה<input autocomplete="off" placeholder="לא חובה"></label>
+      <div class="f"><p style="font-weight:600;margin-bottom:8px">איך משלמים?</p><div class="py"><label><input type="radio" name="p" checked>אשראי</label><label><input type="radio" name="p">Apple Pay</label><label><input type="radio" name="p">Bit</label></div></div><p class="f nt">זו חנות להדגמה: לא נשלח ולא נשמר שום פרט, ואין חיוב. אפשר למלא מה שרוצים.</p></div>
+      <div class="sm">${cart.map(l => `<div><span>${P[l.id].n}</span><span>${nis(price(l.id, l.m, l.g))}</span></div>`).join('')}<div class="t"><span>סך הכול</span><span>${nis(total())}</span></div><button class="btn">לסיים הזמנה</button></div></form></section>`;
+    $('form').onsubmit = e => { e.preventDefault(); location.hash = '#/thanks'; };
+  },
+  thanks() {
+    const l = cart[0] || {id: 'dawn', m: 'yellow', g: 'diamond'}; main.innerHTML = `<section class="w pg th"><div class="cv"><canvas></canvas></div><h1>${P[l.id].n} בדרך אליך</h1><p style="margin:16px 0 26px;max-width:430px">כאן הלקוח מקבל אישור בהודעה ומעקב משלוח, והחנות רואה את ההזמנה מיד. זו הדגמה, אז לא הוזמן כלום.</p><a class="btn" href="#/">חזרה לחנות</a></section>`;
+    const v = view($('.th canvas'), l.id, {m: l.m, g: l.g, e: l.e, zoom: .85}); const f = () => { if (!v.cv.isConnected) return ticks.delete(f); if (!still) { v.rot += .012; v.dirty = true; } }; ticks.add(f); cart = []; save();
+  }
+};
+function route() { const [, a, b] = location.hash.split('/'); main.onclick = null; if (a === 'shop' && $('#shop') && $('.st')) return $('#shop').scrollIntoView({behavior: still ? 'auto' : 'smooth'}); (pages[a] && a !== 'home' ? pages[a] : pages.home)(b); scrollTo(0, 0); }
+addEventListener('hashchange', route); route(); boot().catch(e => console.warn('3d', e));
+
+/* ---------- inside the POSIBL page the shop shows itself off ---------- */
+if (embed) {
+  let id = 0, t; const wait = ms => new Promise(r => setTimeout(r, ms));
+  const glide = (a, b, ms, ok) => new Promise(r => { const t0 = performance.now(); const f = n => { const k = Math.min(1, (n - t0) / ms), e = k < .5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2; if (!ok()) return r(); scrollTo(0, a + (b - a) * e); k < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); });
+  const play = async () => { const me = ++id, ok = () => me === id; while (ok()) {
+    if (location.hash.length > 2) location.hash = '#/'; await wait(1400); if (!ok()) return; const st = $('.st'); if (!st) { await wait(500); continue; }
+    await glide(0, st.offsetHeight - innerHeight, 9000, ok); if (!ok()) return; await wait(700); await glide(scrollY, $('#shop').getBoundingClientRect().top + scrollY + 40, 1800, ok); await wait(1500); if (!ok()) return;
+    location.hash = '#/p/drop'; await wait(1300); for (const g of ['sapphire', 'emerald', 'diamond']) { if (!ok()) return; $(`[data-g=${g}]`)?.click(); await wait(1200); } if (!ok()) return; $('[data-m=rose]')?.click(); await wait(1800); if (!ok()) return; parent.postMessage('demo-round', location.origin); } };
+  addEventListener('pointerdown', e => { if (e.isTrusted) { id++; clearTimeout(t); parent.postMessage('demo-touch', location.origin); } }, true);
+  addEventListener('message', e => { if (e.origin !== location.origin) return; if (e.data === 'play' && !still) play(); if (e.data === 'stop') id++; });
+  drawn.then(() => { piece('drop'); parent.postMessage('demo-ready', location.origin); }); // the page outside keeps its own picture until then
+}
+</script>
+</body></html>

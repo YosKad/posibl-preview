@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POSIBL | בניית אפליקציות ואתרים לעסקים</title>
+<meta name="description" content="POSIBL מפתחת אפליקציות iOS ואנדרואיד, וגם אתרים ודפי נחיתה, לעסקים ולאנשים פרטיים. מאפיון ועד ההשקה, בשבועות ובמחיר נגיש.">
+<meta name="keywords" content="פיתוח אפליקציות, בניית אפליקציה לעסק, אפליקציה במחיר נגיש, אפליקציה לזימון תורים, אפליקציה למאמן כושר, פיתוח אפליקציות iOS ואנדרואיד, בניית אתרים, דף נחיתה לעסק">
+<link rel="icon" sizes="64x64" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="img/brand/posibl-mark.svg">
+<link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="POSIBL | אפליקציה אמיתית לעסק שלך">
+<meta property="og:description" content="אפליקציות, אתרים ודפי נחיתה, מהרעיון ועד ההשקה. מחיר סגור מראש, תוך שבועות.">
+<meta property="og:url" content="https://posibl.co.il/">
+<meta property="og:site_name" content="POSIBL">
+<meta property="og:image" content="https://posibl.co.il/img/brand/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="POSIBL: אפליקציה אמיתית לעסק שלך, במחיר שמתאים לכל אחד">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D3D8FF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"POSIBL","description":"פיתוח אפליקציות iOS ואנדרואיד, אתרים ודפי נחיתה לעסקים ולאנשים פרטיים, במחיר נגיש.","areaServed":"IL","url":"https://posibl.co.il/"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"כמה זמן לוקח לבנות אפליקציה?","acceptedAnswer":{"@type":"Answer","text":"אפליקציה ממוקדת מוכנה בדרך כלל תוך שבועיים עד שישה שבועות."}},
+{"@type":"Question","name":"האפליקציה שייכת לי?","acceptedAnswer":{"@type":"Answer","text":"כן. הקוד, החשבונות בחנויות והנתונים רשומים על שמכם."}},
+{"@type":"Question","name":"למה המחיר נגיש יותר מבית תוכנה?","acceptedAnswer":{"@type":"Answer","text":"תשתיות מוכנות ותהליך עבודה מוכח חוסכים חודשי עבודה בכל פרויקט, והחיסכון עובר ללקוח."}}]}
+</script>
+<style>
+:root{--w:#D3D8FF;--ink:#14161F;--mid:#474C60;--ln:rgba(20,22,31,.2);--card:rgba(255,255,255,.55);--on:#fff;--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-t=dark]{--ink:#F1F2F8;--mid:#B9BED0;--ln:rgba(255,255,255,.2);--card:rgba(255,255,255,.08);--on:#14161F;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{overflow-x:clip}
+:root[data-t=dark] body{background:#1A1D29}
+body{position:relative;z-index:0;background:#D3D8FF;transition:background-color 1s var(--ease);font-family:"IBM Plex Sans Hebrew",system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* one sheet of colour behind the whole page: it changes, sections never do */
+.wash{position:fixed;inset:8px 0;z-index:-1;pointer-events:none}
+.wash::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 36% at 15% 38%,rgba(255,255,255,.6),transparent 100%)}
+[data-t=dark] .wash{display:none}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+h1,h2,h3{font-family:Rubik,"IBM Plex Sans Hebrew",sans-serif;font-weight:700;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(34px,3.7vw,50px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--on);font-weight:600;font-size:16.5px;white-space:nowrap;transition:transform .25s var(--ease)}.btn:hover{transform:translateY(-2px)}
+
+nav{position:fixed;top:0;inset-inline:0;z-index:40;transition:translate .4s var(--ease)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px Rubik,sans-serif;letter-spacing:.03em}.logo img{width:38px;height:38px;border-radius:11px;background:#14161F;padding:4px}
+nav ul{display:flex;gap:24px;list-style:none;margin-inline-end:auto;font-size:16px;font-weight:500}nav li a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.th{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}.th svg{width:22px}.th:hover{background:var(--card)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15.5px}
+nav.tint::before{content:"";position:absolute;inset:0 0 -14px;background:linear-gradient(var(--nw) 62%,transparent);z-index:-1;transition:background .6s}
+
+/* ===== flow: the text scrolls, one device travels with it ===== */
+.flow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:clamp(20px,4vw,70px)}
+.hero{grid-area:1/1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:90px 0 40px}
+.hero h1{font-size:clamp(40px,4.5vw,62px);font-weight:800}
+.hero p{font-size:18px;margin-top:18px;max-width:420px}
+.fast{margin-top:26px}.fast>span{display:block;font-weight:600;margin-bottom:11px}
+.fast div{display:flex;gap:9px;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600;font-size:16px;transition:background .2s,color .2s}.pill:hover,.pill.f{background:var(--ink);color:var(--on)}
+.stage{grid-area:1/2/3/3;position:sticky;top:0;height:100vh;perspective:1700px;pointer-events:none}
+.list{grid-area:2/1;list-style:none;padding:0 0 24vh}
+.lh{padding-bottom:4vh}.lh p{margin-top:14px;max-width:440px}
+.seg{position:sticky;top:70px;z-index:5;display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin-top:22px}.seg button{min-height:44px;padding:0 19px;border-radius:99px;font-weight:600;font-size:16.5px}.seg .on{background:var(--ink);color:var(--on)}
+.its{list-style:none}.its li{height:36vh;min-height:225px;display:flex;flex-direction:column;justify-content:center}.its li[hidden]{display:none}
+.its h3 button{font:inherit;letter-spacing:inherit;text-align:start}
+.its h3{font-size:clamp(28px,2.7vw,38px);opacity:.28;transform:scale(.72);transform-origin:100% 50%;transition:transform .55s var(--ease),opacity .4s}
+.its .bd{display:grid;grid-template-columns:auto 1fr;gap:0 22px;align-items:center;opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .3s,transform .5s var(--ease),visibility 0s .3s}
+.its .on h3{opacity:1;transform:none}.its .on .bd{opacity:1;visibility:visible;transform:none;transition:opacity .4s .1s,transform .5s .05s var(--ease)}
+.bd p{grid-column:1/-1;max-width:440px;margin:10px 0 18px}.kd{grid-column:1/-1;font-weight:600;margin-top:12px}.kd::before{content:"";display:inline-block;margin-inline-end:9px;border:2px solid;vertical-align:-3px;width:11px;height:18px;border-radius:4px}[data-k=web] .kd::before{width:22px;height:16px;border-top-width:5px;vertical-align:-2px}
+.go{display:inline-flex;align-items:center;min-height:46px;padding:0 21px;border-radius:99px;background:var(--ink);color:var(--on);font-weight:600}.full{font-weight:600;text-decoration:underline;text-underline-offset:6px;min-height:44px;display:inline-flex;align-items:center;justify-self:start}
+
+/* devices */
+.obj{position:absolute;top:50%;left:50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+.obj .e{position:absolute;inset:0;border-radius:var(--rad);background:#30343F}
+.obj .face{position:absolute;inset:0;border-radius:var(--rad);background:#15171E;-webkit-backface-visibility:hidden;backface-visibility:hidden;pointer-events:auto;box-shadow:inset 0 0 0 1.5px #4A4F5E}
+.pho{--pw:min(270px,31vh);width:var(--pw);height:calc(var(--pw)*2.09);--rad:calc(var(--pw)*.155)}
+.pho .face{padding:calc(var(--pw)*.028)}
+.web{--ww:min(570px,45vw);width:var(--ww);height:calc(var(--ww)*.684 + 38px);--rad:16px}
+.web .bar{height:38px;display:flex;align-items:center;gap:7px;padding:0 15px;direction:ltr}.web .bar i{width:11px;height:11px;border-radius:50%;background:#4A4F5E}.web .bar span{margin:auto;color:#C9CDDB;font-size:14px;direction:rtl;padding-right:44px}
+.scr{position:relative;overflow:hidden;width:100%;height:100%;border-radius:calc(var(--rad)*.82);background:#0c0d11;direction:ltr}
+.web .scr{height:calc(100% - 44px);width:calc(100% - 12px);margin:0 6px;border-radius:3px 3px 11px 11px}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0}.scr img.on{opacity:1}
+.scr iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;opacity:0;transition:opacity .35s}.scr iframe.on{opacity:1}
+.tap{position:absolute;inset:0;z-index:3;display:none}
+.shade{transition:opacity .3s}.early .shade{opacity:0}.shade{position:absolute;left:50%;bottom:4vh;width:46%;height:46px;margin-left:-23%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,22,31,.3),transparent)}
+.pz{position:absolute;bottom:22px;left:0;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.6px var(--ink);display:grid;place-items:center;pointer-events:auto;opacity:0;transition:opacity .3s}.pz[hidden]{display:none}.pz.v{opacity:1}.pz svg{width:18px}.pz .b,.pz.off .a{display:none}.pz.off .b{display:block}
+
+/* ===== already out there: everything in the normal scroll, three screens each ===== */
+.work{padding:13vh 0 0}.work .hd p{margin-top:12px}
+.apps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:76px 56px;margin-top:54px}
+.fan{display:flex;justify-content:center;align-items:center}
+.fan button{flex:none;width:158px;aspect-ratio:.462;padding:5px;border-radius:27px;background:#15171E;box-shadow:inset 0 0 0 1.5px #4A4F5E,0 26px 34px -24px rgba(20,22,31,.6);margin-inline:4px;transition:transform .7s var(--ease);cursor:zoom-in}
+.fan button:nth-child(2){width:186px;border-radius:32px;z-index:2}
+.fan img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:22px}.fan button:nth-child(2) img{border-radius:27px}
+.js .rv.fan{opacity:1;transform:none}.js .fan:not(.in) button:first-child{transform:translateX(-78%) scale(.92)}.js .fan:not(.in) button:last-child{transform:translateX(78%) scale(.92)}
+.fan button:hover{transform:translateY(-8px)}
+.ab{max-width:470px;margin:26px auto 0}.ab h3{display:flex;align-items:center;gap:11px;font-size:23px}.ab h3 img{width:38px;height:38px;border-radius:11px}.ab small{margin-inline-start:auto;font:600 14.5px "IBM Plex Sans Hebrew";letter-spacing:0;color:var(--mid)}.ab p{margin-top:9px}
+.wt{grid-column:1/-1}.wt .ab{max-width:none;margin:0 0 24px}.wt .ab p{max-width:620px}
+.ws{display:grid;grid-template-columns:1.25fr 1.25fr .8fr;gap:20px;align-items:start}.ws figure{min-width:0}.ws .p{width:100%;height:290px;object-fit:cover;border-radius:22px}.ws figcaption{margin-top:11px;font-weight:600;font-size:16px;line-height:1.35}.ws figcaption span{display:block;font-weight:400;color:var(--mid)}
+.aw{position:relative;height:290px;display:grid;place-items:center}.aw::before{content:"";position:absolute;width:112px;height:100%;background:#23262F;border-radius:26px}.aw::after{content:"";position:absolute;width:9px;height:38px;border-radius:4px;background:#5A5F6E;top:50%;left:50%;margin:-42px 0 0 88px}.aw div{position:relative;z-index:1;width:178px;border-radius:46px;background:#000;padding:13px;box-shadow:inset 0 0 0 3px #4A4F5E}.aw img{border-radius:32px;width:100%}
+#zoom{margin:auto;border:0;background:none;max-width:none;max-height:none;color:#fff;overflow:visible}#zoom::backdrop{background:rgba(20,22,31,.86)}#zoom img{height:min(80vh,800px);max-width:76vw;object-fit:contain;border-radius:30px;margin:auto}#zoom div{display:flex;justify-content:center;gap:10px;margin-top:16px}#zoom button{min-height:46px;padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #fff;font-weight:600}
+
+/* ===== how ===== */
+.how{padding:15vh 0 0}.how ol{list-style:none;margin-top:34px}
+.how li{display:grid;grid-template-columns:90px .8fr 1.6fr;gap:30px;align-items:center;padding:17px 0;border-top:1.6px solid var(--ln)}
+.how b{font:800 clamp(54px,5vw,70px)/.9 Rubik;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.6px var(--ink);transition:color .6s}.how li.on b{color:var(--ink)}
+.how h3{font-size:clamp(23px,2vw,28px)}.how p{max-width:440px}
+
+/* ===== your own + booking ===== */
+.book{position:relative;padding:15vh 0 40px}.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,80px);align-items:center}
+form .q{border:0;margin-top:22px;min-width:0}form .q>legend,form .q>label{display:block;font-weight:600;font-size:16.5px;margin-bottom:8px}
+.nm{width:100%;border:0;border-bottom:2.5px solid var(--ink);background:none;font:700 clamp(24px,2.2vw,30px)/1.2 Rubik;letter-spacing:-.03em;padding:6px 0 10px;border-radius:0;outline:0;transition:box-shadow .2s}.nm:focus{box-shadow:0 3px 0 var(--ink)}.nm::placeholder{color:var(--ink);opacity:.36}
+.opt{display:flex;flex-wrap:wrap;gap:8px}.opt label{position:relative;cursor:pointer}.opt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.opt span{display:grid;place-items:center;min-height:46px;padding:0 17px;border-radius:99px;box-shadow:inset 0 0 0 1.6px var(--ink);font-weight:600;font-size:16px;transition:background .2s,color .2s}.opt input:checked+span{background:var(--ink);color:var(--on)}.opt input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.dy span{border-radius:18px;min-height:56px;line-height:1.2;text-align:center;padding:0 18px}.dy small{display:block;font-size:14.5px;font-weight:400}
+.sw span{width:44px;height:44px;min-height:0;padding:0;background:var(--c)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}.sw input:checked+span{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}
+.send{width:100%;min-height:58px;font-size:18px;margin-top:24px;white-space:normal;text-align:center;line-height:1.25}.sml{font-size:15.5px;margin-top:12px}
+.yo{position:relative;height:min(520px,76vh);perspective:1600px}
+.yw,.yp{position:absolute;background:#15171E;box-shadow:inset 0 0 0 1.5px #4A4F5E,0 50px 60px -40px rgba(20,22,31,.6);transition:transform .8s var(--ease),opacity .5s;color:#14161F}
+.yw{top:4%;right:0;width:94%;aspect-ratio:1.38;border-radius:18px;padding:34px 7px 7px;transform:rotateY(-9deg)}.yp{bottom:0;left:0;width:min(205px,40%);aspect-ratio:.49;border-radius:40px;padding:8px;z-index:2;transform:rotateY(8deg)}
+.yw::before{content:"";position:absolute;top:12px;left:16px;width:11px;height:11px;border-radius:50%;background:#4A4F5E;box-shadow:18px 0 #4A4F5E,36px 0 #4A4F5E}
+.yw>div,.yp>div{height:100%;overflow:hidden;background:#fff;transition:background .5s;display:flex;flex-direction:column}
+.yw>div{border-radius:4px 4px 12px 12px;background:var(--bc);color:var(--bo);padding:5% 6%}.yp>div{border-radius:33px;padding:24px 13px 13px}
+.yw .r{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;gap:12px}.yw .bn{font:700 19px Rubik}
+.yw h4{font:800 clamp(26px,2.8vw,38px)/1 Rubik;letter-spacing:-.04em;margin-top:9%;max-width:62%;overflow-wrap:anywhere;margin-inline-end:auto}.yw em{font-style:normal;margin-top:18px;font-size:16px}.yw u{text-decoration:none;margin-top:18px;align-self:flex-start;background:var(--bo);color:var(--bc);border-radius:99px;padding:9px 18px;font-weight:600;font-size:15px}
+.yp .ic{width:50px;height:50px;border-radius:17px;background:var(--bc);color:var(--bo);display:grid;place-items:center;font:800 30px Rubik;transition:background .5s}
+.yp h4{font:700 20px/1.1 Rubik;letter-spacing:-.03em;margin:13px 0 4px;overflow-wrap:anywhere}.yp em{font-style:normal;font-size:14.5px;line-height:1.35}
+.yp .s{display:grid;gap:7px;margin-top:auto}.yp .s i{font-style:normal;font-size:13.5px;font-weight:600;border-radius:13px;background:color-mix(in srgb,var(--bc) 17%,#fff);padding:10px 12px;display:flex;justify-content:space-between}.yp u{text-decoration:none;background:var(--bc);color:var(--bo);text-align:center;border-radius:13px;padding:12px;font-weight:700;font-size:15px;margin-top:8px;transition:background .5s}
+.yo.app .yw{opacity:0;transform:translateX(90px) rotateY(-40deg)}.yo.app .yp{transform:translateX(62%) scale(1.06) translateY(-13%)}.yo.site .yp{opacity:0;transform:translateY(120px) rotateY(-40deg)}.yo.site .yw{transform:scale(1.04) translateY(10%)}
+.pop{animation:pop .5s var(--ease)}@keyframes pop{40%{scale:1.03}}
+
+.faq{padding:13vh 0 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}.faq details{border-top:1.6px solid var(--ln)}.faq details:last-child{border-bottom:1.6px solid var(--ln)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;font-weight:600;font-size:17.5px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary i{flex:none;width:17px;height:17px;background:linear-gradient(currentColor,currentColor) center/100% 2.4px no-repeat,linear-gradient(currentColor,currentColor) center/2.4px 100% no-repeat;transition:rotate .3s}details[open] summary i{rotate:45deg}details p{padding:0 0 24px;max-width:600px}
+footer{padding:10vh 0 30px}.big{display:block;width:min(420px,100%);overflow:visible}.big text{font:800 200px Rubik;fill:var(--ink)}
+footer .r{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;font-size:16px}footer a{text-decoration:underline;text-underline-offset:5px}
+.wa{position:fixed;bottom:20px;left:20px;z-index:39;width:56px;height:56px;border-radius:50%;background:#1FAF55;display:grid;place-items:center;transition:transform .35s var(--ease),opacity .3s}.wa svg{width:28px;fill:#fff}.wa.away{opacity:0;transform:translateY(30px);pointer-events:none}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .9s var(--ease)}.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  body{font-size:17px}.wrap{width:calc(100% - 36px)}
+  nav ul{display:none}nav .wrap{height:66px;gap:8px}.logo{margin-inline-end:auto;font-size:19px}.logo img{width:34px;height:34px}nav .btn{min-height:44px;padding:0 17px}
+  .flow{display:grid;grid-template-columns:minmax(0,1fr)}
+  .hero{grid-area:1/1;min-height:0;padding:92px 0 0}.hero h1{font-size:clamp(40px,11.6vw,56px)}.hero p{font-size:17.5px;line-height:1.45;margin-top:12px}.fast{margin-top:17px}.fast div{gap:6px;flex-wrap:nowrap}.pill{min-height:48px;padding:0 13px;font-size:15.5px;white-space:nowrap}
+  .stage{grid-area:2/1;align-self:start;height:100vh;height:100svh;z-index:1}
+  .list{grid-area:2/1;padding:0;margin-top:0;position:relative;z-index:2;pointer-events:none}.list a,.list button{pointer-events:auto}
+  .lh{height:100vh;height:100svh;padding:0;position:relative}.lh h2,.lh p{display:none}.seg{position:absolute;top:72px;inset-inline:0;width:max-content;margin:0 auto}.seg button{min-height:40px;padding:0 17px;font-size:15.5px}
+  html{scroll-snap-type:y proximity}.its li{scroll-snap-align:end;scroll-margin-bottom:-12svh}
+  .its{margin-top:-22svh}.its li{height:64svh;min-height:0;justify-content:center;padding:0}
+  .its h3{font-size:29px;transform:none;opacity:0;transition:opacity .25s}.its .bd{gap:0 18px;transition-duration:.25s}.kd{margin-top:3px;font-size:16px}.bd p{margin:4px 0 11px;font-size:16.5px;line-height:1.42}.go{min-height:46px;padding:0 21px}
+  .its .on.far h3,.its .on.far .bd{opacity:0;visibility:hidden}
+  .pho{--pw:min(57vw,24svh)}.web{--ww:min(92vw,560px)}.obj{top:var(--ty,40%)}.shade{bottom:auto;top:61svh;height:20px}.tap{display:block}.pz{bottom:auto;top:62svh;left:0;width:42px;height:42px}
+  .work{padding-top:9vh}.apps{grid-template-columns:minmax(0,1fr);gap:58px;margin-top:34px}.fan button{width:28vw;max-width:150px;padding:4px;border-radius:20px;margin-inline:2px}.fan button:nth-child(2){width:33vw;max-width:180px;border-radius:24px}.fan img{border-radius:16px}.fan button:nth-child(2) img{border-radius:20px}.ab{margin-top:20px}.ws{grid-template-columns:minmax(0,1fr);gap:26px}.ws .p{height:auto;aspect-ratio:1.4}
+  h2{font-size:clamp(34px,9.6vw,46px)}
+  .how{padding-top:15vh}.how ol{margin-top:30px}.how li{grid-template-columns:78px 1fr;gap:4px 14px}.how b{grid-row:1/3;font-size:66px}.how p{font-size:16.5px}
+  .book{padding-top:15vh}.bk{grid-template-columns:minmax(0,1fr)}.yo{height:390px;order:-1;position:relative}.yp{bottom:44px;width:158px;border-radius:29px;padding:6px}.yp>div{border-radius:23px;padding:16px 10px 10px}.yp .ic{width:42px;height:42px;font-size:21px;border-radius:12px}.yp h4{font-size:17.5px;margin:8px 0 2px}.yp em{font-size:12.5px}.yp .s i{font-size:12px;padding:7px 9px}.yp .s i:nth-child(3){display:none}.yp u{font-size:12.5px;padding:8px}.yw{width:100%;top:0}.sw{gap:5px}.sw span{width:34px;height:34px}.sw input:checked+span{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}.yo.app .yp{transform:translateX(62%) translateY(-13%)}.yw h4{font-size:28px;max-width:56%}.yw em{font-size:13px;max-width:52%;margin-top:8px}.yw u{font-size:12.5px;margin-top:9px;padding:7px 13px}.yw .bn{font-size:15px}.yw .r{font-size:12.5px}
+  .opt span{padding:0 16px;font-size:16.5px}.dy .opt{display:grid;grid-template-columns:repeat(4,1fr)}.dy span{padding:0 4px}.hr .opt{display:grid;grid-template-columns:repeat(4,1fr)}.hr span{padding:0}
+  .faq{grid-template-columns:1fr;gap:26px;padding-top:12vh}summary{font-size:18.5px}
+}
+@media(max-width:900px) and (max-height:600px){.its .bd p{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');try{if(localStorage.posiblTheme==='dark')document.documentElement.dataset.t='dark'}catch(e){}</script>
+<div class="wash" id="wash"></div>
+<nav id="nav"><div class="wrap"><a class="logo" href="#top" aria-label="POSIBL, לראש העמוד"><img src="img/brand/posibl-mark.svg" alt="">POSIBL</a>
+  <ul><li><a href="#build">מה בונים</a></li><li><a href="#work">כבר באוויר</a></li><li><a href="#how">איך זה עובד</a></li><li><a href="#faq">שאלות</a></li></ul>
+  <button class="th" id="theme" type="button" aria-label="מעבר בין בהיר לכהה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg></button><a class="btn" href="#book">לקבוע שיחה</a></div></nav>
+<main id="top">
+<div class="wrap flow" id="flow">
+  <header class="hero"><h1>אפליקציות ואתרים שעובדים בשביל העסק</h1><p>אפליקציה לטלפון של הלקוחות, אתר שמביא אותם אליכם, או שניהם יחד. במחיר סגור מראש, מוכן תוך שבועות.</p>
+    <div class="fast"><span>רבע שעה בטלפון, ונדע מה לבנות:</span><div id="fast"></div></div></header>
+  <div class="stage" id="stage"><div class="shade"></div>
+    <div class="obj web" id="web"><div class="e" style="transform:translateZ(-3.3px)"></div><div class="e" style="transform:translateZ(0.0px)"></div><div class="e" style="transform:translateZ(3.3px)"></div><div class="face" style="transform:translateZ(5.5px)"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="scr"></div><a class="tap" aria-label="לפתוח במסך מלא"></a></div></div>
+    <div class="obj pho" id="pho"><div class="e" style="transform:translateZ(-6.4px)"></div><div class="e" style="transform:translateZ(-3.2px)"></div><div class="e" style="transform:translateZ(0.0px)"></div><div class="e" style="transform:translateZ(3.2px)"></div><div class="e" style="transform:translateZ(6.4px)"></div><div class="face" style="transform:translateZ(8.5px)"><div class="scr"></div><a class="tap" aria-label="לפתוח במסך מלא"></a></div></div>
+    <button class="pz" id="pz" type="button" aria-label="לעצור את ההדגמה"><svg viewBox="0 0 24 24" fill="currentColor"><path class="a" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="b" d="M8 5l11 7-11 7z"/></svg></button>
+  </div>
+  <section class="list" id="build" aria-label="מה אפשר לבנות"><div class="lh"><h2>מה העסק שלכם?</h2><p>גללו, ושחקו עם המסך. אלה עסקים מומצאים, אבל כל הדגמה כאן עובדת באמת.</p>
+    <div class="seg" id="seg" role="group" aria-label="סינון"><button type="button" data-k="" class="on">הכול</button><button type="button" data-k="app">אפליקציות</button><button type="button" data-k="web">אתרים</button></div></div>
+    <ul class="its" id="its">
+      <li data-d="pizza" data-k="app" data-c="#FFE08A"><h3><button type="button">פיצרייה או מסעדה</button></h3><div class="bd"><span class="kd">אפליקציה</span><p>הלקוח מרכיב, ההזמנה יורדת ישר למטבח. בלי עמלה לאפליקציות המשלוחים.</p><a class="go" href="#book" data-n="פיצרייה או מסעדה" data-w="אפליקציה">רוצה כזה</a><a class="full" href="demo/pizza/">לפתוח במסך מלא</a></div></li>
+      <li data-d="jewelry" data-k="web" data-c="#C9D7E2"><h3><button type="button">חנות תכשיטים</button></h3><div class="bd"><span class="kd">אתר</span><p>כל תכשיט הוא דגם תלת ממד. מסובבים, מחליפים זהב ואבן, חורטים שם ומזמינים.</p><a class="go" href="#book" data-n="חנות תכשיטים" data-w="אתר">רוצה כזה</a><a class="full" href="demo/jewelry/">לפתוח במסך מלא</a></div></li>
+      <li data-d="paint" data-k="app" data-c="#DCD2F4"><h3><button type="button">צבע ושיפוצים</button></h3><div class="bd"><span class="kd">אפליקציה</span><p>הלקוח רואה את הגוון על הקיר ומקבל מחיר, לפני שיצאתם מהבית.</p><a class="go" href="#book" data-n="צבע ושיפוצים" data-w="אפליקציה">רוצה כזה</a><a class="full" href="demo/paint/">לפתוח במסך מלא</a></div></li>
+      <li data-d="villa" data-k="web" data-c="#BFE0EE"><h3><button type="button">צימר או וילה</button></h3><div class="bd"><span class="kd">אתר</span><p>האורחים מזיזים את השמש, רואים את המקום בלילה ומזמינים ישר אצלכם.</p><a class="go" href="#book" data-n="צימר או וילה" data-w="אתר">רוצה כזה</a><a class="full" href="demo/villa/">לפתוח במסך מלא</a></div></li>
+      <li data-d="nails" data-k="app" data-c="#F9CFD6"><h3><button type="button">יופי וקוסמטיקה</button></h3><div class="bd"><span class="kd">אפליקציה</span><p>היא מודדת את הלק על היד וקובעת תור לבד. גם בחצות.</p><a class="go" href="#book" data-n="יופי וקוסמטיקה" data-w="אפליקציה">רוצה כזה</a><a class="full" href="demo/nails/">לפתוח במסך מלא</a></div></li>
+      <li data-d="clinic" data-k="web" data-c="#BDE6D6"><h3><button type="button">קליניקה וטיפולים</button></h3><div class="bd"><span class="kd">אתר</span><p>המטופל מסמן איפה כואב, ומקבל מטפל מתאים ושעה פנויה.</p><a class="go" href="#book" data-n="קליניקה וטיפולים" data-w="אתר">רוצה כזה</a><a class="full" href="demo/clinic/">לפתוח במסך מלא</a></div></li>
+      <li data-d="garage" data-k="app" data-c="#FFCFAB"><h3><button type="button">מוסך וטכנאים</button></h3><div class="bd"><span class="kd">אפליקציה</span><p>תמונה של התקלה, מחיר, ואישור בלחיצה. בלי שלוש שיחות טלפון.</p><a class="go" href="#book" data-n="מוסך וטכנאים" data-w="אפליקציה">רוצה כזה</a><a class="full" href="demo/garage/">לפתוח במסך מלא</a></div></li>
+      <li data-d="solar" data-k="web" data-c="#F7E49A"><h3><button type="button">שירות עם הצעת מחיר</button></h3><div class="bd"><span class="kd">אתר</span><p>גוררים את החשבון, הגג מתמלא בפאנלים, והמתעניין הופך לפנייה.</p><a class="go" href="#book" data-n="שירות עם הצעת מחיר" data-w="אתר">רוצה כזה</a><a class="full" href="demo/solar/">לפתוח במסך מלא</a></div></li>
+      <li data-d="pilates" data-k="app" data-c="#F2D3BC"><h3><button type="button">סטודיו וחוגים</button></h3><div class="bd"><span class="kd">אפליקציה</span><p>בוחרים מקום בשיעור כמו בקולנוע, והכרטיסייה מתעדכנת לבד.</p><a class="go" href="#book" data-n="סטודיו וחוגים" data-w="אפליקציה">רוצה כזה</a><a class="full" href="demo/pilates/">לפתוח במסך מלא</a></div></li>
+      <li data-d="event" data-k="web" data-c="#D3DFC2"><h3><button type="button">חתונה ואירועים</button></h3><div class="bd"><span class="kd">אתר</span><p>הזמנה שפותחים, אישור הגעה, והשולחן כבר מסומן על המפה.</p><a class="go" href="#book" data-n="חתונה ואירועים" data-w="אתר">רוצה כזה</a><a class="full" href="demo/event/">לפתוח במסך מלא</a></div></li>
+      <li data-d="shop" data-k="web" data-c="#EBD9C4"><h3><button type="button">חנות אונליין</button></h3><div class="bd"><span class="kd">אתר</span><p>מחליפים בד והכורסה מתחלפת. הלקוח יודע בדיוק מה הוא קונה.</p><a class="go" href="#book" data-n="חנות אונליין" data-w="אתר">רוצה כזה</a><a class="full" href="demo/shop/">לפתוח במסך מלא</a></div></li>
+      <li data-d="home" data-k="web" data-c="#C6D3F8"><h3><button type="button">נדל״ן ועיצוב פנים</button></h3><div class="bd"><span class="kd">אתר</span><p>גוררים, והדירה הריקה מתמלאת ברהיטים. הקונה כבר גר שם.</p><a class="go" href="#book" data-n="נדל״ן ועיצוב פנים" data-w="אתר">רוצה כזה</a><a class="full" href="demo/home/">לפתוח במסך מלא</a></div></li>
+    </ul></section>
+</div>
+
+<section class="work" id="work" data-c="#D9DCF6"><div class="wrap"><div class="hd"><h2 class="rv">ואלה כבר אצל אנשים ביד</h2><p class="rv">שבע אפליקציות שבנינו. לא הדגמות, מוצרים שעובדים. לחיצה על מסך מגדילה אותו.</p></div>
+  <ul class="apps" id="apps">
+      <li><div class="fan rv"><button type="button" aria-label="להגדיל: קביעת תור, המספרה של מיכאל"><img src="img/screens/michael-l.jpg?3" alt="המספרה של מיכאל: קביעת תור" loading="lazy"></button><button type="button" aria-label="להגדיל: מסך הבית, המספרה של מיכאל"><img src="img/screens/michael-c.jpg?3" alt="המספרה של מיכאל: מסך הבית" loading="lazy"></button><button type="button" aria-label="להגדיל: פרטי התור, המספרה של מיכאל"><img src="img/screens/michael-r.jpg?3" alt="המספרה של מיכאל: פרטי התור" loading="lazy"></button></div><div class="ab"><h3><img src="img/apps/michael.jpg?2" alt="" loading="lazy">המספרה של מיכאל<small>iOS ו-Android</small></h3><p>לקוחות קובעים תור לבד, מיכאל מאשר בלחיצה, וכל היומן במקום אחד.</p></div></li>
+      <li><div class="fan rv"><button type="button" aria-label="להגדיל: תוכנית אימונים, Y·GYM"><img src="img/screens/gym-l.jpg?3" alt="Y·GYM: תוכנית אימונים" loading="lazy"></button><button type="button" aria-label="להגדיל: מסך הבית, Y·GYM"><img src="img/screens/gym-c.jpg?3" alt="Y·GYM: מסך הבית" loading="lazy"></button><button type="button" aria-label="להגדיל: תזונה, Y·GYM"><img src="img/screens/gym-r.jpg?3" alt="Y·GYM: תזונה" loading="lazy"></button></div><div class="ab"><h3><img src="img/apps/gym.jpg?2" alt="" loading="lazy">Y·GYM<small>iOS</small></h3><p>יומן אימונים שזוכר מה הרמתם, עוקב אחרי תזונה וממליץ מתי להעלות משקל.</p></div></li>
+      <li><div class="fan rv"><button type="button" aria-label="להגדיל: המשמרות שלי, WorkShift"><img src="img/screens/workshift-l.jpg?3" alt="WorkShift: המשמרות שלי" loading="lazy"></button><button type="button" aria-label="להגדיל: סידור הצוות, WorkShift"><img src="img/screens/workshift-c.jpg?3" alt="WorkShift: סידור הצוות" loading="lazy"></button><button type="button" aria-label="להגדיל: כניסה, WorkShift"><img src="img/screens/workshift-r.jpg?3" alt="WorkShift: כניסה" loading="lazy"></button></div><div class="ab"><h3><img src="img/apps/workshift.jpg?2" alt="" loading="lazy">WorkShift<small>iOS ו-Android</small></h3><p>הסדרן בונה את החודש מהטלפון, והחלפות ואילוצים קורים בתוך האפליקציה.</p></div></li>
+      <li><div class="fan rv"><button type="button" aria-label="להגדיל: לוח, סמסטר"><img src="img/screens/semester-l.jpg?3" alt="סמסטר: לוח" loading="lazy"></button><button type="button" aria-label="להגדיל: היום, סמסטר"><img src="img/screens/semester-c.jpg?3" alt="סמסטר: היום" loading="lazy"></button><button type="button" aria-label="להגדיל: הפרופ׳, סמסטר"><img src="img/screens/semester-r.jpg?3" alt="סמסטר: הפרופ׳" loading="lazy"></button></div><div class="ab"><h3><img src="img/apps/semester.jpg?2" alt="" loading="lazy">סמסטר<small>iOS ו-iPad</small></h3><p>מעלים צילום של מערכת השעות, והכול מסודר: שיעורים, מטלות ומבחנים. ויש גם פרופ׳ שעונה מתוך חומר הקורס.</p></div></li>
+      <li><div class="fan rv"><button type="button" aria-label="להגדיל: לפי כרטיס, Cinch"><img src="img/screens/cinch-l.jpg?3" alt="Cinch: לפי כרטיס" loading="lazy"></button><button type="button" aria-label="להגדיל: כל המנויים, Cinch"><img src="img/screens/cinch-c.jpg?3" alt="Cinch: כל המנויים" loading="lazy"></button><button type="button" aria-label="להגדיל: חיסכון, Cinch"><img src="img/screens/cinch-r.jpg?3" alt="Cinch: חיסכון" loading="lazy"></button></div><div class="ab"><h3><img src="img/apps/cinch.jpg?2" alt="" loading="lazy">Cinch<small>Android ו-iOS</small></h3><p>מוצאת מנויים שאתם משלמים עליהם ומתריעה לפני החיוב. זמינה ב-Google Play.</p></div></li>
+      <li><div class="fan rv"><button type="button" aria-label="להגדיל: מטפסים בשלבים, English Buddy"><img src="img/screens/english-l.jpg?3" alt="English Buddy: מטפסים בשלבים" loading="lazy"></button><button type="button" aria-label="להגדיל: האי, English Buddy"><img src="img/screens/english-c.jpg?3" alt="English Buddy: האי" loading="lazy"></button><button type="button" aria-label="להגדיל: ארון הבגדים, English Buddy"><img src="img/screens/english-r.jpg?3" alt="English Buddy: ארון הבגדים" loading="lazy"></button></div><div class="ab"><h3><img src="img/apps/english.jpg?2" alt="" loading="lazy">English Buddy<small>Web</small></h3><p>אנגלית לילדים בתוך אי בתלת ממד, עם חבר שמדבר, מקשיב ומשחק.</p></div></li>
+      <li class="wt"><div class="ab"><h3><img src="img/apps/trainwatch.jpg" alt="" loading="lazy">Train Timer<small>Apple Watch</small></h3><p>טיימר מנוחה לחדר הכושר, על היד. בין סט לסט מסובבים את הכתר, לוחצים פעם אחת, והשעון רוטט כשהגיע הזמן לסט הבא. בלי לגעת בטלפון.</p></div>
+        <div class="ws"><figure><img class="p" src="img/screens/watch-ready.jpg" alt="יד על מוט בחדר כושר, השעון סופר 7 שניות להתחלה" loading="lazy"><figcaption>לפני הסט<span>7 שניות להתכונן</span></figcaption></figure><figure><img class="p" src="img/screens/watch-rest.jpg" alt="שעון על היד בחדר כושר מראה דקה ושמונה שניות של מנוחה" loading="lazy"><figcaption>אחרי הסט<span>נשארו 1:08 דקות מנוחה</span></figcaption></figure><figure><div class="aw"><div><img src="img/screens/trainwatch-r.jpg" alt="מסך השעון: זמן אימון, קלוריות ודופק" loading="lazy"></div></div><figcaption>לאורך האימון<span>זמן, קלוריות ודופק</span></figcaption></figure></div></li>
+  </ul></div>
+  <dialog id="zoom"><img alt=""><div><button type="button" data-g="-1">הקודם</button><button type="button" data-g="1">הבא</button><button type="button" data-g="0">לסגור</button></div></dialog></section>
+
+<section class="how wrap" id="how" data-c="#C9E9DD"><h2 class="rv">מרעיון למוצר, בלי הפתעות</h2><ol>
+  <li><b>1</b><h3>מדברים</h3><p>רבע שעה, בטלפון או פנים מול פנים. יוצאים עם רשימת מסכים, מחיר סגור ולוח זמנים.</p></li>
+  <li><b>2</b><h3>נוגעים</h3><p>בשבוע הראשון כבר יש גרסה שאפשר להחזיק ביד או לפתוח בדפדפן. משנים עד שזה מרגיש נכון.</p></li>
+  <li><b>3</b><h3>בונים</h3><p>התחברות, תשלומים, התראות ופאנל ניהול. גרסה חדשה לבדיקה בכל שבוע.</p></li>
+  <li><b>4</b><h3>עולים לאוויר</h3><p>App Store, Google Play והדומיין שלכם. הקוד והחשבונות רשומים על שמכם, ואנחנו נשארים לתחזוקה.</p></li></ol></section>
+
+<section class="faq wrap" id="faq" data-c="#E6DAF6"><h2 class="rv">שאלות ששואלים אותנו</h2><div>
+      <details><summary>למה המחיר נגיש יותר מבית תוכנה?<i></i></summary><p>לאורך הזמן בנינו תשתיות, רכיבים ותהליך עבודה מוכח שחוסכים חודשי עבודה בכל פרויקט, בלי שכבות ניהול מיותרות. החיסכון עובר אליכם, והמחיר נקבע מראש לפי היקף האפליקציה.</p></details>
+      <details><summary>כמה זמן לוקח לבנות אפליקציה?<i></i></summary><p>אפליקציה ממוקדת מוכנה בדרך כלל תוך שבועיים עד שישה שבועות. בשיחה הראשונה תקבלו לוח זמנים מדויק.</p></details>
+      <details><summary>אני צריך להבין בטכנולוגיה?<i></i></summary><p>לא. הצוות שלנו מטפל בשרתים, באבטחה, בחשבונות המפתחים ובהגשה לחנויות, ומסבירים הכול בשפה פשוטה.</p></details>
+      <details><summary>אתם בונים גם אתרים?<i></i></summary><p>כן. דפי נחיתה, אתרים לעסקים ומערכות Web, באותה רמה ובאותו תהליך. הרבה פעמים נבנה את האתר יחד עם האפליקציה, כדי שהכול ייראה ויעבוד כמו מוצר אחד.</p></details>
+      <details><summary>האפליקציה שייכת לי?<i></i></summary><p>כן, במלואה. הקוד, החשבונות ב-App Store וב-Google Play והנתונים רשומים על שמכם.</p></details>
+      <details><summary>מה קורה אחרי ההשקה?<i></i></summary><p>אפשר להמשיך איתנו לתחזוקה: עדכונים, תיקונים, תאימות לגרסאות חדשות של iOS ואנדרואיד ופיצ'רים חדשים.</p></details>
+    </div>
+  </div></section>
+
+<section class="book" id="book" data-c="#FFD9C2"><div class="wrap bk">
+  <form id="lead"><h2>עכשיו העסק שלכם</h2>
+    <div class="q"><label for="bn">איך קוראים לו?</label><input class="nm" id="bn" name="name" maxlength="22" placeholder="שם העסק" autocomplete="organization"></div>
+    <fieldset class="q"><legend>מה בונים?</legend><div class="opt" id="what"><label><input type="radio" name="what" value="אפליקציה"><span>אפליקציה</span></label><label><input type="radio" name="what" value="אתר"><span>אתר</span></label><label><input type="radio" name="what" value="אפליקציה ואתר" checked><span>גם וגם</span></label></div></fieldset>
+    <fieldset class="q dy"><legend>מתי נוח לדבר?</legend><div class="opt" id="days"></div></fieldset>
+    <fieldset class="q hr" style="margin-top:10px" aria-label="שעה"><div class="opt" id="hours"></div></fieldset>
+    <fieldset class="q"><legend>איך ניפגש?</legend><div class="opt"><label><input type="radio" name="how" value="שיחת טלפון" checked><span>בטלפון</span></label><label><input type="radio" name="how" value="פגישה פנים מול פנים"><span>פנים מול פנים</span></label></div></fieldset>
+    <button class="btn send" type="submit"></button><p class="sml">נפתחת הודעת וואטסאפ מוכנה, רק ללחוץ שליחה. נאשר לכם את השעה שם.</p></form>
+  <div class="yo" id="yo" aria-hidden="true"><div class="yw"><div><div class="r"><span class="bn"></span><span>שירותים &nbsp; צור קשר</span></div><h4></h4><em>קובעים, מזמינים ומשלמים אונליין.</em><u>לקביעת תור</u></div></div>
+    <div class="yp"><div><span class="ic"></span><h4></h4><em>שלום! מה עושים היום?</em><div class="s"><i>לקבוע תור<span>‹</span></i><i>להזמין<span>‹</span></i><i>המבצעים שלי<span>‹</span></i></div><u class="yt"></u></div></div>
+    <div class="opt sw" id="cols" style="position:absolute;bottom:0;right:0;z-index:4"></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><svg class="big" viewBox="0 0 800 146" aria-hidden="true" direction="ltr"><text x="0" y="144" textLength="800" lengthAdjust="spacingAndGlyphs">POSIBL</text></svg><div class="r"><span>© <span id="y"></span> POSIBL, אפליקציות ואתרים</span><a href="tel:+972547944234" dir="ltr">054-794-4234</a></div></div></footer>
+<a class="wa away" id="waBtn" href="#" aria-label="דברו איתנו בוואטסאפ"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></a>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const WHATSAPP_NUMBER = '972547944234'; // בפורמט בינלאומי, בלי + ובלי 0 בהתחלה
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wa = t => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t)}`;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover:hover) and (pointer:fine)').matches, small = () => innerWidth <= 900;
+const root = document.documentElement, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+$('#y').textContent = new Date().getFullYear(); $('#waBtn').href = wa('היי, הגעתי מהאתר של POSIBL ואשמח לשמוע פרטים');
+$('#theme').onclick = () => { const d = root.dataset.t === 'dark'; d ? delete root.dataset.t : root.dataset.t = 'dark'; try { localStorage.posiblTheme = d ? '' : 'dark'; } catch {} tint(now, true); };
+
+/* one colour for the whole page */
+let now = '';
+function tint(c, force) { if (c === now && !force) return; now = c; document.body.style.backgroundColor = root.dataset.t ? '' : c; if (!root.dataset.t) root.style.setProperty('--w', c); else root.style.removeProperty('--w'); $('#nav').style.setProperty('--nw', root.dataset.t ? '#1A1D29' : `color-mix(in srgb,${c} 86%,#fff)`); $('meta[name=theme-color]').content = root.dataset.t ? '#1A1D29' : c; }
+
+/* ===== the travelling device ===== */
+const all = $$('#its li'), web = $('#web'), pho = $('#pho'), stage = $('#stage'), pz = $('#pz');
+let items = all, cur = -1, live = null, timer = 0, paused = false, onStage = true; const VIEW = {app: () => [390, 815], web: li => { const w = small() ? (li.dataset.d === 'jewelry' ? 900 : 720) : 1000; return [w, w * .684]; }};
+all.forEach(li => { const im = new Image; im.src = `img/demo/${li.dataset.d}-${li.dataset.k === 'app' ? 'p' : 'w'}.jpg?2`; im.alt = ''; im.draggable = false; li._img = im; $('.scr', li.dataset.k === 'app' ? pho : web).append(im); });
+$('.bar span', web).textContent = 'חנות תכשיטים';
+const say = m => live && live.contentWindow && live.contentWindow.postMessage(m, location.origin);
+function drop() { clearTimeout(timer); if (live) { const f = live; live = null; f.classList.remove('on'); setTimeout(() => f.remove(), 350); } pz.classList.remove('v'); }
+function mount(li) { drop(); timer = setTimeout(() => { const box = $('.scr', li.dataset.k === 'app' ? pho : web), [w, h] = VIEW[li.dataset.k](li), f = document.createElement('iframe');
+  f.title = 'הדגמה: ' + $('h3', li).textContent; f.src = `demo/${li.dataset.d}/`; f.style.cssText = `width:${w}px;height:${h + 1}px;transform:scale(${box.clientWidth / w})`; if (small()) f.tabIndex = -1; f._ok = false; box.append(f); live = f; }, 420); }
+addEventListener('message', e => { if (e.origin !== location.origin || !live || e.source !== live.contentWindow) return; if (e.data === 'demo-ready') { live.classList.add('on'); pz.classList.add('v'); if (!paused && onStage) say('play'); } });
+pz.onclick = () => { paused = !paused; pz.classList.toggle('off', paused); pz.setAttribute('aria-label', paused ? 'להפעיל את ההדגמה' : 'לעצור את ההדגמה'); say(paused ? 'stop' : 'play'); };
+function choose(i) { if (i === cur) return; const old = items[cur], li = items[i]; cur = i; all.forEach(x => x.classList.toggle('on', x === li));
+  $$('.scr img', li.dataset.k === 'app' ? pho : web).forEach(m => m.classList.toggle('on', m === li._img)); const o = li.dataset.k === 'app' ? pho : web; $('.tap', o).href = `demo/${li.dataset.d}/`; if (li.dataset.k === 'web') $('.bar span', web).textContent = $('h3', li).textContent + ', להדגמה'; mount(li); }
+const put = (o, x, y, rx, ry, rz, s, a = 1) => { o.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,0) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`; o.style.opacity = a; o.style.visibility = a < .02 ? 'hidden' : 'visible'; };
+let mx = 0, my = 0, tx = 0, ty = 0; if (fine) addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, {passive: true});
+if (still) pz.hidden = true;
+function frame() {
+  const vh = innerHeight, sm = small(), fl = $('#flow').getBoundingClientRect(); requestAnimationFrame(frame); if (fl.bottom < -80) { if (onStage) { onStage = false; say('stop'); } return; } if (!onStage) { onStage = true; if (!paused) say('play'); }
+  mx += (tx - mx) * .06; my += (ty - my) * .06;
+  const first = items[0].getBoundingClientRect(), H = first.height, line = sm ? vh * .8 : vh * .5, raw = (line - first.top) / H - .5, n = items.length, pos = clamp(raw, 0, n - 1), i = Math.round(pos), fr = pos - i;
+  const sr = stage.getBoundingClientRect(), W = sr.width, intro = sm ? ss(-1.55, -.35, raw) : ss(-1.7, -.45, raw), li = items[i]; // 0 = hero, 1 = first item in place
+  if (sm) li.classList.toggle('far', intro < .85 || Math.abs(raw - pos) > .34 || Math.abs(fr) > .4); choose(i);
+  if (intro >= .5) tint(li.dataset.c); else tint('#D3D8FF');
+  stage.style.setProperty('--ty', sm ? (li.dataset.k === 'app' ? '40%' : '38%') : '50%');
+  const app = li.dataset.k === 'app', a = Math.abs(fr), turn = still ? 0 : ss(.3, .5, a) * 90 * Math.sign(fr), dip = 1 - ss(.3, .5, a) * .12, tilt = still ? 0 : 1;
+  const rest = (sm ? 0 : -13) + mx * 16 * tilt, rx = -my * 10 * tilt;
+  if (intro < 1) { // hero pose: browser behind, phone in front
+    const k = 1 - intro, pw = pho.offsetWidth, ww = web.offsetWidth, appFirst = app; const w1 = $$('.scr img', web); if (appFirst && !w1.some(m => m.classList.contains('on'))) { const j = all.find(x => x.dataset.d === 'jewelry'); j._img.classList.add('on'); }
+    if (!appFirst) { const j = all.find(x => x.dataset.d === 'pizza'); if (!$('.scr img.on', pho)) j._img.classList.add('on'); }
+    const px = sm ? W * .24 : W * .27, wx = sm ? -W * .07 : -W * .04, wy = sm ? -vh * .17 : -vh * .06, py = sm ? -vh * .1 : 60; $('#seg').style.opacity = sm ? ss(.55, .9, intro) : 1; pz.style.visibility = sm && intro < .7 ? 'hidden' : ''; stage.classList.toggle('early', sm && intro < .7);
+    if (appFirst) { put(web, wx * k - intro * W * .9, wy * k, rx, -20 * k + 30 * intro, -2 * k, (sm ? .94 : .96) - .2 * intro, 1 - ss(.35, .8, intro)); put(pho, px * k, py * k, rx, rest * intro + (-24 + mx * 14) * k, 3 * k, 1 - .2 * k); }
+    else { put(pho, px * k + intro * W * .9, py * k, rx, -24 * k, 3 * k, .8, 1 - ss(.35, .8, intro)); put(web, wx * k, wy * k, rx, rest * intro - 20 * k, -2 * k, 1 - .04 * k); }
+  } else { $('#seg').style.opacity = 1; pz.style.visibility = ''; stage.classList.remove('early'); const o = app ? pho : web; put(app ? web : pho, 0, 0, 0, 90, 0, .9, 0); put(o, 0, Math.sin(performance.now() / 1500) * (still ? 0 : 4), rx, rest * (1 - ss(.2, .4, a)) + turn, 0, dip); }
+}
+$$('#seg button').forEach(b => b.onclick = () => { $$('#seg button').forEach(x => x.classList.toggle('on', x === b)); all.forEach(l => l.hidden = !!b.dataset.k && l.dataset.k !== b.dataset.k); items = all.filter(l => !l.hidden); cur = -1; go2(items[0]); });
+function go2(li, quick) { const r = li.getBoundingClientRect(), y = scrollY + r.top + r.height / 2 - innerHeight * (small() ? .8 : .5); window.lenis ? lenis.scrollTo(y, {duration: quick ? .6 : 1}) : scrollTo({top: y, behavior: still ? 'auto' : 'smooth'}); }
+all.forEach(li => $('h3 button', li).onclick = () => go2(li));
+addEventListener('resize', () => { if (live && cur > -1) mount(items[cur]); });
+
+/* sections further down only change the page colour */
+const secs = $$('[data-c]:not(li)'), rows = $$('.how li'); const rest = () => { const m = innerHeight * .55; const s = secs.filter(x => x.getBoundingClientRect().top < m).pop(); if (s && s.getBoundingClientRect().top < m && $('#flow').getBoundingClientRect().bottom < m) tint(s.dataset.c);
+  rows.forEach(r => r.classList.toggle('on', r.getBoundingClientRect().top < innerHeight * .62)); $('#nav').classList.toggle('tint', scrollY > 30);
+  const f = $('#flow').getBoundingClientRect(), b = $('#book').getBoundingClientRect(); $('#waBtn').classList.toggle('away', f.bottom > innerHeight * .5 || (b.top < innerHeight * .7 && small())); };
+addEventListener('scroll', rest, {passive: true});
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), {threshold: .15}); $$('.rv').forEach(e => io.observe(e));
+
+/* tap a screen to see it big, then step through that app's screens */
+{ const z = $('#zoom'), im = $('img', z); let set = [], at = 0; const show = i => { at = (i + set.length) % set.length; im.src = set[at].src; im.alt = set[at].alt; };
+  $$('.fan button').forEach(b => b.onclick = () => { set = $$('img', b.parentElement); show(set.indexOf($('img', b))); z.showModal(); });
+  z.onclick = e => { const g = e.target.dataset.g; if (g === '1' || g === '-1' || e.target === im) show(at + +(g || 1)); else z.close(); };
+  z.onkeydown = e => { if (e.key === 'ArrowLeft') show(at + 1); if (e.key === 'ArrowRight') show(at - 1); }; }
+
+/* ===== booking ===== */
+{ const f = $('#lead'), yo = $('#yo'), DN = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי'], days = [], t = new Date; let from = '';
+  for (let d = 1; days.length < 4; d++) { const q = new Date(t.getFullYear(), t.getMonth(), t.getDate() + d); if (q.getDay() > 4) continue; days.push({l: d === 1 ? 'מחר' : 'יום ' + DN[q.getDay()], n: `${q.getDate()}.${q.getMonth() + 1}`}); }
+  const HR = ['10:00', '13:00', '16:30', '20:00'];
+  $('#days').innerHTML = days.map((d, i) => `<label><input type="radio" name="day" value="${d.l} ${d.n}" ${i ? '' : 'checked'}><span><b>${d.l}<small>${d.n}</small></b></span></label>`).join('');
+  $('#hours').innerHTML = HR.map((h, i) => `<label><input type="radio" name="hour" value="${h}" ${i ? '' : 'checked'}><span>${h}</span></label>`).join('');
+  const CO = [['#14161F', '#fff', 'שחור'], ['#E4572E', '#fff', 'כתום'], ['#1F6F5C', '#fff', 'ירוק'], ['#2F4BD8', '#fff', 'כחול'], ['#F2B632', '#14161F', 'צהוב'], ['#C2477F', '#fff', 'ורוד']];
+  $('#cols').innerHTML = CO.map((c, i) => `<label><input type="radio" name="col" tabindex="-1" value="${i}" ${i === 1 ? 'checked' : ''}><span style="--c:${c[0]}"></span></label>`).join('');
+  const col = () => { const c = CO[$('#cols :checked').value]; yo.style.setProperty('--bc', c[0]); yo.style.setProperty('--bo', c[1]); }; $('#cols').onchange = col; col();
+  const paint = () => { const d = new FormData(f), n = (d.get('name') || '').trim() || 'העסק שלך', [day] = d.get('day').split(/ (?=\d)/); $('.yw .bn').textContent = $('.yw h4').textContent = $('.yp h4').textContent = n; $('.yp .ic').textContent = n[0]; $('.yt').textContent = `נתראה ${day}, ${d.get('hour')}`; yo.className = 'yo ' + ({'אפליקציה': 'app', 'אתר': 'site'}[d.get('what')] || ''); $('.send').textContent = `${d.get('how') === 'שיחת טלפון' ? 'לקבוע שיחה' : 'לקבוע פגישה'}: ${day}, ${d.get('hour')}`; };
+  f.oninput = paint; paint();
+  f.onsubmit = e => { e.preventDefault(); const d = new FormData(f), n = (d.get('name') || '').trim(); window.open(wa(`היי, אשמח לקבוע ${d.get('how')}: ${d.get('day')} בשעה ${d.get('hour')}.${n ? `\nהעסק: ${n}` : ''}\nמה בונים: ${d.get('what')}${from ? `\nראיתי באתר את "${from}" ואני רוצה משהו כזה.` : ''}`), '_blank'); if (window.gtag) gtag('event', 'generate_lead'); };
+  const set = (k, v) => { const r = $$(`[name=${k}]`, f).find(x => x.value === v); if (r) r.checked = true; paint(); };
+  $$('.go').forEach(a => a.addEventListener('click', () => { from = a.dataset.n; set('what', a.dataset.w); }));
+  $('#fast').innerHTML = `<button type="button" class="pill f">${days[0].l} ב-10:00</button><button type="button" class="pill">${days[0].l} ב-16:30</button><button type="button" class="pill">זמן אחר</button>`;
+  $$('#fast button').forEach((b, i) => b.onclick = () => { if (i < 2) { set('day', `${days[0].l} ${days[0].n}`); set('hour', i ? '16:30' : '10:00'); } jump('#book'); });
+}
+const jump = h => { const t = $(h); if (!t) return; const y = h === '#build' ? null : h === '#top' ? 0 : t.getBoundingClientRect().top + scrollY + (h === '#book' ? parseFloat(getComputedStyle(t).paddingTop) - 90 : 0); if (y === null) return go2(items[0]); window.lenis ? lenis.scrollTo(y, {duration: 1.4}) : scrollTo({top: y, behavior: still ? 'auto' : 'smooth'}); };
+$$('a[href^="#"]').forEach(a => a.id !== 'waBtn' && a.addEventListener('click', e => { e.preventDefault(); jump(a.getAttribute('href')); }));
+if (window.Lenis && fine && !still) { window.lenis = new Lenis({lerp: .11}); const l = t => { lenis.raf(t); requestAnimationFrame(l); }; requestAnimationFrame(l); }
+tint('#D3D8FF'); frame(); rest();
+</script>
+</body></html>

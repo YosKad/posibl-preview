@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הלקוח רואה מה התקלקל ומאשר בלחיצה | הדגמה של POSIBL</title>
+<meta name="description" content="אפליקציה למוסך: תמונה מהבדיקה, מחיר ואישור תיקון בלחיצה.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="הלקוח רואה מה התקלקל ומאשר בלחיצה"><meta property="og:description" content="אפליקציה למוסך: תמונה מהבדיקה, מחיר ואישור תיקון בלחיצה.">
+<meta property="og:url" content="https://posibl.co.il/demo/garage/"><meta property="og:image" content="https://posibl.co.il/img/demo/garage.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--a:#FF6A13;--ao:#1d0d02;--bg:#E4E9EA;--page:#CFD8DA;--ink:#16211f;--f:Rubik;--rad:14px}
+.app h1{font-size:clamp(29px,8.4vw,35px);padding:0 20px;font-weight:800;letter-spacing:-.03em}
+.car{flex:1;min-height:120px;position:relative;display:grid;place-items:center;overflow:hidden;container-type:size}
+.car>div{position:relative;width:min(94cqw,220cqh)}
+.car img{width:100%}
+.h{position:absolute;width:44px;height:44px;translate:-50% -50%;display:grid;place-items:center}
+.h i{width:20px;height:20px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);position:relative;transition:scale .3s}
+.h i::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--c);animation:pu 1.8s infinite}.h.ok i::after{display:none}
+.h.on i{scale:1.4}@keyframes pu{to{scale:2.6;opacity:0}}
+.card{background:#fff;border-radius:22px;overflow:hidden;margin-bottom:14px}
+.ph{height:clamp(80px,17vh,170px);background:#dfe5e6 center/cover;position:relative;transition:background-image .3s}
+.ph span{position:absolute;bottom:10px;inset-inline-start:12px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:4px 10px;border-radius:8px}
+.in{padding:14px 16px}.in p{font-size:14.5px;color:#51605d;margin:3px 0 10px;min-height:21px}.in .price{font-size:22px}
+.yn{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}.yn button{min-height:46px;border-radius:12px;font-weight:600;background:#EDF1F1}.yn .y{background:#16211f;color:#fff}.yn .y.on{background:#1F8A57}
+.go{justify-content:space-between}
+</style></head><body><div class="shell"><main class="app">
+<div class="top"><span class="brand">מוסך הדרך</span><small>הבדיקה הסתיימה</small></div>
+<h1>שלוש נקודות לטיפול</h1>
+<div class="car"><div><img src="../img/car.webp" alt="הרכב שלכם"></div></div>
+<div class="panel"><div class="card"><div class="ph"><span></span></div><div class="in"><div class="row"><h3></h3><span class="price pr"></span></div><p></p><div class="yn"><button class="n">לא עכשיו</button><button class="y">לאשר תיקון</button></div></div></div>
+<button class="go"><span>סיום ואישור</span><span class="price tot" style="font-size:21px"></span></button></div>
+</main></div><script src="../base.js"></script><script>
+const P=[{n:'רפידות בלם',x:17,y:78,c:'#E5322D',p:640,t:'הרפידה נשחקה והדיסק שרוט. מומלץ לא לדחות.',i:'../img/brake.webp',l:'צולם אצלכם ברכב, 09:20'},{n:'שמן מנוע',x:22,y:46,c:'#F2A100',p:320,t:'עברו 14,200 ק״מ מההחלפה האחרונה.',b:'linear-gradient(120deg,#7a4a12,#e0a030 60%,#5f3508)',l:'צבע השמן בבדיקה'},{n:'צמיג אחורי',x:85,y:78,c:'#F2A100',p:410,t:'נשארו 2.4 מ״מ סוליה. בסדר לעוד כחודשיים.',b:'repeating-linear-gradient(65deg,#20262a 0 14px,#39424a 14px 20px)',l:'עומק סוליה 2.4 מ״מ'}],ok=new Set;let k=0;
+$('.car>div').insertAdjacentHTML('beforeend',P.map(p=>`<button class="h" style="left:${p.x}%;top:${p.y}%;--c:${p.c}" aria-label="${p.n}"><i></i></button>`).join(''));
+function show(i){k=i;const p=P[i];$$('.h').forEach((h,j)=>{h.classList.toggle('on',i===j);h.classList.toggle('ok',ok.has(j));h.style.setProperty('--c',ok.has(j)?'#1F8A57':P[j].c)});$('.ph').style.backgroundImage=p.i?`url(${p.i})`:p.b;$('.ph span').textContent=p.l;$('.in h3').textContent=p.n;$('.in p').textContent=p.t;$('.pr').textContent=nis(p.p);$('.y').classList.toggle('on',ok.has(i));$('.y').textContent=ok.has(i)?'אושר':'לאשר תיקון';const s=[...ok].reduce((a,j)=>a+P[j].p,0);Demo.count($('.tot'),s);$('.go').disabled=!ok.size}
+$$('.h').forEach((h,i)=>h.onclick=()=>show(i));$('.y').onclick=()=>{ok.add(k);show(k)};$('.n').onclick=()=>{ok.delete(k);show((k+1)%3)};
+$('.go').onclick=()=>Demo.done('יצאנו לדרך',`${[...ok].map(i=>P[i].n).join(', ')}\n${nis([...ok].reduce((a,j)=>a+P[j].p,0))}, הרכב מוכן ב-16:30`);
+const reset=()=>{ok.clear();show(0)};reset();
+Demo.init({name:'מוסך',title:'הלקוח רואה מה התקלקל. ומאשר בלחיצה.',text:'במקום שיחות והסברים: תמונה מהבדיקה, מחיר ברור וכפתור אישור. מתאים למוסכים, לטכנאים ולכל מי שמתקן.',reset,steps:[700,'.y',400,'.h:nth-of-type(2)',700,'.y',300,'.h:nth-of-type(3)',800,'.n',400,'.go']});
+</script></body>
+</html>

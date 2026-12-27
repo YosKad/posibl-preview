@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הלקוח מרכיב, אתם רק אופים | הדגמה של POSIBL</title>
+<meta name="description" content="אפליקציית הזמנות לפיצרייה ולמסעדה, בלי עמלה לאפליקציות המשלוחים.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="הלקוח מרכיב, אתם רק אופים"><meta property="og:description" content="אפליקציית הזמנות לפיצרייה ולמסעדה, בלי עמלה לאפליקציות המשלוחים.">
+<meta property="og:url" content="https://posibl.co.il/demo/pizza/"><meta property="og:image" content="https://posibl.co.il/img/demo/pizza.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--a:#FFD34E;--ao:#2a1206;--bg:#C8321F;--page:#E9A08F;--ink:#fff;--f:Heebo;--fh:"Secular One";--rad:99px}
+body{color:#2a1206}.app{color:#fff}
+.app h1{font-size:clamp(30px,9vw,38px);padding:2px 20px 0;position:relative;z-index:5;font-weight:400}
+.pz{flex:1;min-height:0;display:grid;place-items:center;position:relative;container-type:size}
+.pie{position:relative;width:min(92cqw,98cqh);aspect-ratio:1;filter:drop-shadow(0 26px 24px rgba(60,5,0,.45));animation:sp 90s linear infinite}
+@keyframes sp{to{rotate:360deg}}
+.pie>img:first-child{width:100%;height:100%;object-fit:contain}
+.t{position:absolute;width:var(--s);left:var(--x);top:var(--y);translate:-50% -50%;rotate:var(--r);filter:drop-shadow(0 3px 2px rgba(50,10,0,.45));animation:drop .55s var(--d) cubic-bezier(.3,1.4,.5,1) backwards}
+.t.out{transition:opacity .25s,scale .25s;opacity:0;scale:1.6}
+@keyframes drop{from{opacity:0;scale:3.4;transform:translateY(-60px)}}
+.tp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:16px}
+.tp button{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;align-content:start;text-align:center;gap:5px;font-size:11.5px;letter-spacing:-.02em;font-weight:600;white-space:nowrap}
+.tp span{width:100%;aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.16);display:grid;place-items:center;transition:background .25s,transform .25s}
+.tp img{width:68%;height:68%;object-fit:contain}.tp .on span{background:#fff;transform:translateY(-4px)}
+.go{justify-content:space-between}.go .price{font-size:21px}
+</style></head><body><div class="shell"><main class="app">
+<div class="top"><span class="brand">בצק ואש</span><small>מוכן ב-18 דקות</small></div>
+<h1>מה שמים על שלך?</h1>
+<div class="pz"><div class="pie"><img src="../img/pizza.webp" alt="פיצה"></div></div>
+<div class="panel"><div class="tp" role="group" aria-label="תוספות"></div><button class="go"><span>להזמין</span><span class="price"></span></button></div>
+</main></div><script src="../base.js"></script><script>
+const T=[['olive','זיתים',5,9],['mushroom','פטריות',6,14],['basil','בזיליקום',3,12],['onion','בצל',4,17],['tomato','עגבניות',5,12]],on=new Set;
+$('.tp').innerHTML=T.map(([k,n])=>`<button aria-pressed="false"><span><img src="../img/top-${k}.webp" alt=""></span>${n}</button>`).join('');
+const price=()=>58+[...on].reduce((s,i)=>s+T[i][2],0);
+function tog(i){const [k,,,s]=T[i],b=$$('.tp button')[i];if(on.has(i)){on.delete(i);$$('.t-'+k).forEach(e=>{e.classList.add('out');setTimeout(()=>e.remove(),260)})}else{on.add(i);const n=k==='olive'?13:8;
+for(let j=0;j<n;j++){const e=new Image,r=j?10+27*Math.sqrt(j/n):4,a=j*2.39996+i*1.05;e.src=`../img/top-${k}.webp`;e.alt='';e.className='t t-'+k;e.style.cssText=`--s:${s}%;--x:${50+r*Math.cos(a)}%;--y:${50+r*Math.sin(a)}%;--r:${j*67+i*30}deg;--d:${j*.035}s`;$('.pie').append(e)}}
+b.classList.toggle('on',on.has(i));b.setAttribute('aria-pressed',on.has(i));Demo.count($('.price'),price())}
+$$('.tp button').forEach((b,i)=>b.onclick=()=>tog(i));
+$('.go').onclick=()=>Demo.done('בתנור!',`${on.size?'עם '+[...on].map(i=>T[i][1]).join(', '):'מרגריטה קלאסית'}\n${nis(price())}, אצלכם בעוד 32 דקות`);
+const reset=()=>{[...on].forEach(tog);Demo.count($('.price'),58)};reset();
+Demo.init({name:'פיצרייה ומשלוחים',title:'הלקוח מרכיב. אתם רק אופים.',text:'אפליקציית הזמנות משלכם: התוספות נופלות על הפיצה, המחיר מתעדכן, וההזמנה מגיעה ישר למטבח. בלי עמלה לאפליקציות המשלוחים.',reset,steps:['.tp button:nth-child(5)',400,'.tp button:nth-child(1)',400,'.tp button:nth-child(2)',400,'.tp button:nth-child(3)',900,'.go']});
+</script></body>
+</html>

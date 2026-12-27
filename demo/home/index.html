@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>דירה ריקה? הקונה כבר רואה אותה מרוהטת | הדגמה של POSIBL</title>
+<meta name="description" content="אתר לנכס ולמתווכים: גוררים ורואים את הדירה הריקה מתמלאת.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="דירה ריקה? הקונה כבר רואה אותה מרוהטת"><meta property="og:description" content="אתר לנכס ולמתווכים: גוררים ורואים את הדירה הריקה מתמלאת.">
+<meta property="og:url" content="https://posibl.co.il/demo/home/"><meta property="og:image" content="https://posibl.co.il/img/demo/home.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--a:#1746D1;--bg:#fff;--page:#C9D6F5;--ink:#101a33;--f:Assistant;--rad:14px}
+.v{position:relative;flex:1;min-height:0;overflow:hidden;margin-top:-62px;touch-action:pan-y;cursor:ew-resize}.embed .v{margin-top:-104px}
+.v>img,.v .af,.v .af img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.v .af{clip-path:inset(0 0 0 var(--x,50%))}
+.v .af img{transition:opacity .6s}
+.ln{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.ln b{position:absolute;top:56%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.v input{position:absolute;inset:0;width:100%;height:100%;opacity:0;direction:ltr;cursor:ew-resize;touch-action:pan-y}
+.st{display:flex;gap:8px;margin-bottom:14px}.st button{flex:1;min-height:46px;border-radius:12px;background:#EEF2FC;font-weight:700;font-size:16px}.st .on{background:var(--ink);color:#fff}
+.fx{display:flex;gap:16px;font-size:15.5px;margin:4px 0 14px;color:#46506b}
+.panel h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.wide .card{background:#fff}.wide .v>img,.wide .v .af img{object-position:50% 50%}.wide .top{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.wide .ln b{top:30%}
+</style></head><body><div class="shell"><main class="app">
+<div class="top"><span class="brand">מפתח</span><small>דירה למכירה</small></div>
+<div class="v stagepic"><img src="../img/home.webp" alt="הדירה ריקה"><div class="af"><img class="A" src="../img/home-a.webp" alt="הדירה מרוהטת"><img class="B" src="../img/home-b.webp" alt=""></div><div class="ln"><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#101a33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></b></div><input type="range" min="0" max="100" value="50" aria-label="ריק מול מרוהט"></div>
+<div class="panel card"><div class="st" role="group" aria-label="סגנון"><button>סלון חם</button><button>בית למשפחה</button></div><h1>4 חדרים מול קו הרקיע</h1><div class="fx"><span>112 מ״ר</span><span>קומה 14</span><span>מרפסת 16 מ״ר</span></div><button class="go">לתאם ביקור היום ב-18:00</button></div>
+</main></div><script src="../base.js"></script><script>
+const r=$('.v input'),x=v=>{r.value=v;$('.v').style.setProperty('--x',v+'%')};r.oninput=()=>x(+r.value);
+const st=i=>{$('.B').style.opacity=i;$$('.st button').forEach((b,j)=>b.classList.toggle('on',i===j))};$$('.st button').forEach((b,i)=>b.onclick=()=>st(i));
+$('.go').onclick=()=>Demo.done('נקבע ביקור','היום ב-18:00\nהמתווך קיבל את הפרטים שלכם\nוהכתובת בדרך אליכם');
+const reset=()=>{x(50);st(0)};reset();
+const slide=(a,b)=>async ok=>{const y=$('.ln b').getBoundingClientRect();for(let i=0;i<=60&&ok();i++){const t=i/60,e=t*t*(3-2*t);x(a+(b-a)*e);const q=$('.ln b').getBoundingClientRect();Demo.moveTo(q.left+26,q.top+26);await new Promise(r=>setTimeout(r,22))}};
+Demo.init({site:1,name:'נדל״ן',title:'דירה ריקה? הקונה כבר רואה אותה מרוהטת.',text:'עמוד לכל נכס: גוררים והדירה מתמלאת, מחליפים סגנון ומתאמים ביקור. מתאים למתווכים, לקבלנים ולמעצבי פנים.',reset,steps:[slide(50,88),300,slide(88,6),700,'.st button:nth-child(2)',900,slide(6,60),slide(60,6),500,'.go']});
+</script></body>
+</html>
